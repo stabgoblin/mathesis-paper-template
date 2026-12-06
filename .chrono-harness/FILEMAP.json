@@ -133,7 +133,7 @@
     {"path": "docs/layer-mathesis/CHANGELOG.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "docs/layer-mathesis/CONTRIBUTE.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "docs/layer-mathesis/HARNESS.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
-    {"path": "docs/layer-mathesis/LAYOUT.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "test-execution", "to": "test:tbook"}]},
+    {"path": "docs/layer-mathesis/LAYOUT.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "docs/layer-mathesis/MANUSCRIPT.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "docs/layer-mathesis/PIPELINE.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "docs/layer-mathesis/PREPARATION_CHECKLIST.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "test-execution", "to": "test:tbook"}]},
@@ -189,13 +189,14 @@
     {"path": "docs/layer-mathesis/native/legacy-site-hooks.json", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "docs/layer-mathesis/native/src/book.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "docs/layer-mathesis/native/src/harness.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "docs/layer-mathesis/native/src/history.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "docs/layer-mathesis/native/src/layout.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "docs/layer-mathesis/native/src/lib.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
+    {"path": "docs/layer-mathesis/native/src/history.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "program", "roots": [{"path": "docs/layer-mathesis/native/src/lib.rs", "operation": "verify.paper-policy"}]}},
+    {"path": "docs/layer-mathesis/native/src/layout.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "program", "roots": [{"path": "docs/layer-mathesis/native/src/lib.rs", "operation": "verify.paper-policy"}]}},
+    {"path": "docs/layer-mathesis/native/src/lib.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "program", "roots": [{"path": "docs/layer-mathesis/native/src/lib.rs", "operation": "verify.paper-policy"}]}},
     {"path": "docs/layer-mathesis/native/src/main.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "docs/layer-mathesis/native/src/media.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "docs/layer-mathesis/native/src/migration.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "docs/layer-mathesis/native/src/paper.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
+    {"path": "docs/layer-mathesis/native/src/paper.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "program", "roots": [{"path": "docs/layer-mathesis/native/src/lib.rs", "operation": "verify.paper-policy"}]}},
+    {"path": "docs/layer-mathesis/native/src/policy.rs", "owner": "mathesis-paper-policy", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "program", "roots": [{"path": "docs/layer-mathesis/native/src/lib.rs", "operation": "verify.paper-policy"}]}},
     {"path": "docs/layer-mathesis/native/src/proof.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "docs/layer-mathesis/native/src/requests.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "docs/layer-mathesis/native/src/site.rs", "owner": "mathesis-site", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "program", "roots": [{"path": "docs/layer-mathesis/native/src/site.rs", "operation": "verify.reading-address"}]}},
@@ -203,6 +204,7 @@
     {"path": "docs/layer-mathesis/native/tests/contracts.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "docs/layer-mathesis/native/tests/fixtures/film-page.html", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "docs/layer-mathesis/native/tests/harness_assets.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
+    {"path": "docs/layer-mathesis/native/tests/paper_policy.rs", "owner": "paper-policy-tests", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "specification", "roots": [{"path": "docs/layer-mathesis/native/tests/paper_policy.rs", "operation": "verify.paper-policy-expectations"}]}},
     {"path": "docs/layer-mathesis/native/tests/site_media.rs", "owner": "site-media", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "specification", "roots": [{"path": "docs/layer-mathesis/native/tests/site_media.rs", "operation": "verify.reading-address-expectations"}]}},
     {"path": "docs/layer-mathesis/native/tests/support/mod.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "docs/layer-mathesis/native/tests/upstream.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
@@ -505,6 +507,36 @@
       "from": "file:docs/layer-mathesis/native/tests/site_media.rs",
       "kind": "test-execution",
       "to": "test:site-media"
+    },
+    {
+      "from": "file:docs/layer-mathesis/native/src/policy.rs",
+      "kind": "test-execution",
+      "to": "test:paper-policy-tests"
+    },
+    {
+      "from": "file:docs/layer-mathesis/native/tests/paper_policy.rs",
+      "kind": "test-execution",
+      "to": "test:paper-policy-tests"
+    },
+    {
+      "from": "file:docs/layer-mathesis/native/src/history.rs",
+      "kind": "test-execution",
+      "to": "test:paper-policy-tests"
+    },
+    {
+      "from": "file:docs/layer-mathesis/native/src/paper.rs",
+      "kind": "test-execution",
+      "to": "test:paper-policy-tests"
+    },
+    {
+      "from": "file:docs/layer-mathesis/native/src/layout.rs",
+      "kind": "test-execution",
+      "to": "test:paper-policy-tests"
+    },
+    {
+      "from": "file:docs/layer-mathesis/native/src/lib.rs",
+      "kind": "test-execution",
+      "to": "test:paper-policy-tests"
     }
   ],
   "configuration_edges": {
@@ -513,7 +545,11 @@
       {
         "config": ".chrono-harness/config.json",
         "edges": [
-          {"from": "file:template.toml", "kind": "runtime-input", "to": "file:tools/tbook/site.py"}
+          {
+            "from": "file:template.toml",
+            "kind": "runtime-input",
+            "to": "file:tools/tbook/site.py"
+          }
         ]
       }
     ]
@@ -559,6 +595,14 @@
       ],
       "timeout_seconds": 1800,
       "output_limit_bytes": 2097152
+    },
+    "test:paper-policy-tests": {
+      "operations": [
+        "verify.paper-policy",
+        "verify.paper-policy-expectations"
+      ],
+      "timeout_seconds": 300,
+      "output_limit_bytes": 2097152
     }
   },
   "cost_models": {
@@ -589,6 +633,10 @@
     },
     {
       "test": "site-media",
+      "cost": "unmeasured"
+    },
+    {
+      "test": "paper-policy-tests",
       "cost": "unmeasured"
     }
   ],
