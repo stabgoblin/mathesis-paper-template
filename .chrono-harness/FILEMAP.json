@@ -559,6 +559,8 @@
     {"path": "trureturing.lock.json", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}}
   ],
   "project_edges": [
+    {"from": "script:mathesis-site", "kind": "test-execution", "to": "test:site-media"},
+    {"from": "script:mathesis-paper-policy", "kind": "test-execution", "to": "test:paper-policy-tests"},
     {
       "from": "environment:PATH",
       "kind": "test-execution",
