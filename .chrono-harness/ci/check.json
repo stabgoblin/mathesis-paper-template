@@ -64,21 +64,23 @@
       ".chrono-harness/config.json"
     ],
     "operation_timeout_seconds": 600,
-    "operation_output_limit_bytes": 2097152,
+    "operation_output_limit_bytes": 8388608,
     "environment": {},
     "registration_config": ".chrono-harness/config.json",
     "facts_config": ".chrono-harness/config.json",
     "units": {
       "setup": {
         "tests": [
-          "test:setup-proof"
+          "test:setup-proof",
+          "test:copier-install"
         ],
         "report_path": ".chrono-harness/state/setup/check.json"
       },
       "book": {
         "tests": [
           "test:tbook",
-          "test:template-manifest"
+          "test:template-manifest",
+          "test:filemap-inventory"
         ],
         "report_path": ".chrono-harness/state/book/check.json"
       },

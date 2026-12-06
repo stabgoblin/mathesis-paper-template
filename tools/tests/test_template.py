@@ -1270,13 +1270,14 @@ def release_plan_script() -> str:
 
 
 def run_release_plan(root: Path, tag: str, *, template_repo: bool = False,
-                     preview_sha: str = "") -> tuple[int, dict[str, str], str]:
+                     preview_sha: str = "", repository: str = "owner/books") -> tuple[int, dict[str, str], str]:
     """Run the plan step for ``tag`` in the repository ``root``: (exit code, step outputs, log)."""
     out = root / "build" / "github-output.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("", encoding="utf-8")
     env = dict(os.environ, TAG=tag, TEMPLATE_REPO="true" if template_repo else "false", GITHUB_OUTPUT=str(out),
                GITHUB_EVENT_NAME="workflow_dispatch" if preview_sha else "push", GITHUB_SHA=preview_sha,
+               GITHUB_REPOSITORY=repository,
                PYTHONPATH=str(root / "tools"), TBOOK_ROOT=str(root))
     r = subprocess.run([sys.executable, "-"], input=release_plan_script(), cwd=root, env=env, capture_output=True,
                        text=True)
@@ -1375,8 +1376,17 @@ class NoBooksTests(unittest.TestCase):
         root.mkdir()
         copy_real_managed(root, example=False)
         # This empty library has its own site configuration and no mounted assets.
+        (root / "trureturing.lock.json").unlink(missing_ok=True)
         write(root / "site.toml", '[site]\nlanguages = ["zh", "en"]\n[books]\norder = []\n')
         return root
+
+    def test_empty_library_discards_the_host_lock(self):
+        def copy_source_lock(root, *, example):
+            write(root / "trureturing.lock.json", '{"mode":"lean-source","source_root":"src"}')
+
+        with mock.patch(f"{__name__}.copy_real_managed", side_effect=copy_source_lock):
+            root = self.repository("source-lock")
+        self.assertFalse((root / "trureturing.lock.json").exists())
 
     def run_ok(self, root: Path, *cmd: str) -> str:
         r = subprocess.run(list(cmd), cwd=root, env=self.env, capture_output=True, text=True)
@@ -1403,6 +1413,26 @@ class NoBooksTests(unittest.TestCase):
                 self.run_ok(root, "node", str(root / "tools" / "node" / script))
         # ci.yml's media job builds slides only when a deck exists.
         self.assertEqual(list(root.glob("books/*/slides/*/slides.md")), [])
+
+    def test_release_plan_skips_only_the_current_repository_layer_version(self):
+        root = self.repository("layer-release")
+        layer_dir = root / "template.d"
+        layer_dir.mkdir()
+        (layer_dir / "guide.toml").write_text(
+            '[template]\nname = "guide"\nrepo = "example/Guide"\nversion = "1.2.0"\n'
+            'tag_prefix = "guide-v"\n[managed]\npaths = ["docs/layer-guide/"]\n',
+            encoding="utf-8",
+        )
+        rc, outputs, log = run_release_plan(root, "guide-v1.2.0", repository="example/guide")
+        self.assertEqual((rc, outputs), (0, {"skip": "true"}), log)
+        for tag, repository in [
+            ("guide-v1.2.0", "example/consumer"),
+            ("guide-v1.1.0", "example/guide"),
+        ]:
+            with self.subTest(tag=tag, repository=repository):
+                rc, outputs, log = run_release_plan(root, tag, repository=repository)
+                self.assertEqual((rc, outputs), (1, {}), log)
+                self.assertIn(f"tag {tag} names no book", log)
 
     def test_release_plan(self):
         root = self.repository("release")

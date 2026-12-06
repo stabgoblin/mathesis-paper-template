@@ -15,9 +15,9 @@
 
 `CONTRIBUTING.md`、`.github/ISSUE_TEMPLATE/` 与 `.github/pull_request_template.md` 同样由模板托管；下游额外的 Issue 表单使用 `.github/ISSUE_TEMPLATE/local-*`。升级会安装 PR 命名检查；分支保护与历史 PR 迁移变量需在各仓库分别设置，见 [贡献规范](../CONTRIBUTING.md)。
 
-书库模板随托管清单分发 Chrono Harness 的安装脚本、mise 配方、规则、许可和 GitHub 工作流，来源为 [chrono-harness-template](https://github.com/chrono-harness/chrono-harness-template/releases)。新建或升级书库后，在根目录运行 `mise trust` 和 `mise run harness-setup`。安装会把当前仓库和默认分支写入 `.chrono-harness/template-answers.yml`，并在本地生成 `.chrono-harness/pr.json`。提交答案中的宿主身份，运行时生成的绑定、工具选版回执与提醒数据库只留在本地。以后升级若产生答案文件冲突，合入新组件选项并保留本书库的仓库名与分支，再运行 setup 核对绑定。[维护工具说明](../.chrono-harness/USAGE.md)
+书库模板随托管清单分发 Chrono Harness 的安装脚本、mise 配方、规则、许可和 GitHub 工作流，来源为 [chrono-harness-copier](https://github.com/chrono-harness/chrono-harness-copier/releases)。新建或升级书库后，在根目录运行 `mise trust` 和 `mise run harness-setup`。安装会把当前仓库和默认分支写入 `.chrono-harness/template-answers.yml`，并在本地生成 `.chrono-harness/pr.json`。提交答案中的宿主身份，运行时生成的绑定、工具选版回执与提醒数据库只留在本地。以后升级若产生答案文件冲突，合入新组件选项并保留本书库的仓库名与分支，再运行 setup 核对绑定。[维护工具说明](../.chrono-harness/USAGE.md)
 
-书库模板每日检查 Chrono Harness 的 GitHub 正式发行。当前基准记录在 `.chrono-harness/upstream-version`。基准也可以是已采用的上游完整提交 SHA，此时定时任务等待包含它的正式发行。工作流把基准与目标之间的变更三方合入已集成的文件，随升级 PR 更新基准和清单。有冲突时，日志列出需要适配的文件。安装时 `mise run harness-setup` 为每个已选工具解析正式版，并用发行摘要校验下载。下游通过原有模板升级 PR 接收这些配置。
+书库模板每日检查 Copier 源的 GitHub 正式发行。`.chrono-harness/template-answers.yml` 的 `_src_path` 和 `_commit` 记录采用的来源和标签。稳定依赖工作流用 Copier 9.19.1 读取本仓答案，在独立检出中三方合并，随升级 PR 更新答案和托管清单。遇到冲突、固定工具降级或超出托管范围的路径时，日志列出需要适配的输入。安装时 `mise run harness-setup` 为每个已选工具解析正式版，并用发行摘要校验下载。下游通过原有模板升级 PR 接收这些配置。
 
 Dependabot 每天检查 GitHub Actions、根目录的 npm 和 Python 包、影片的 Python 包及工具链容器镜像。Playwright 的 npm 包与容器镜像在同一个 PR 升级，镜像自测对照实际浏览器版本。模板仓库的更新 PR 同步生成托管文件清单，自动合并遵循分支上的必需检查。定时任务沿用模板同步的 `BOT_TOKEN`。要让机器人能够更新工作流并自动触发后续 CI，令牌需要本仓库 Contents、Pull requests 和 Workflows 读写权限。
 
@@ -26,6 +26,55 @@ Dependabot 每天检查 GitHub Actions、根目录的 npm 和 Python 包、影�
 直接从发行页下载的依赖也按日检查。各组独立开 PR，涵盖 mdBook、Tectonic、Verus 及其指定的 Rust 编译器、Harness 固定下载与摘要、字体、Kokoro 模型、Nyx SDK 和随书分发的 Three.js。模板内的 `stable-dependencies.yml` 也支持手动运行。Chakra Petch 使用 Google Fonts 主分支发布的字体文件。每日任务只跟踪该字体目录的提交，并在同一个 PR 中更新下载地址和四个字重的 SHA-256。Lean 证据依赖由 `trureturing-bump` 按冻结声明和分支归属单独验证。
 
 `template-manifest.json` 记录当前版本每个托管文件的 sha256 与权限位，用来判断“本地是否改过”。
+
+### 下游文件登记
+
+模板维护 `.chrono-harness/FILEMAP.json`。在同一目录创建 `filemap.project.json` 保存自己的登记。按需可使用多个 `filemap.*.json`。每个分片都包含 `files` 数组。每条路径在所有表中只登记一次，包括分片本身。
+
+The template owns the root FILEMAP. Put project rows in one or more sibling `filemap.*.json` files. Each file contains a `files` array. Register each path exactly once, including the fragment itself.
+
+例如，下游为自己的首页提交以下 `.chrono-harness/filemap.project.json`。中英文有独立源文件时，分别登记其路径。
+
+```json
+{
+  "files": [
+    {"path": ".chrono-harness/filemap.project.json", "owner": "maintenance", "surface": "judge-policy", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
+    {"path": "pages/local/index.html", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:site.toml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}}
+  ]
+}
+```
+
+升级已有书库时，对照已安装模板的基线，把旧主表中下游新增的行移入同级分片，并恢复模板主表。逐条保留下游行的归属、依赖和测试。旧主表如含有对模板行的自定义修改，先按现有升级流程保留本地文件与 `.template-new`，协调该行的单一归属后再提交。运行 `mise run harness-check --list` 核对路径与选测；以后的模板升级只更新托管文件。
+
+For an existing installation, compare the root to the installed template version and move project additions to the sibling file. Keep the local copy and the updater’s `.template-new` for conflicts on shared rows. Reconcile each row under one owner, then run `mise run harness-check --list`. Later template upgrades leave your project fragment in place.
+
+### 随书程序和验证操作
+
+书库可以在同一个 `filemap.*.json` 分片登记复算程序、验证它的操作和负责运行该测试的单元。这份分片和书库自己的证明源码由书库维护。模板升级会保留它们。
+
+1. 在 `files` 中为程序登记 `verification.role = "program"`。每个 `roots` 条目用 `path` 指向实际证明源码，用 `operation` 指向编译它的 Verus 操作。证明源码也要登记。把程序连接到相应的 `test-execution` 目标。编译操作沿用模板中 `verify.setup-source` 的严格 Verus 参数和输出契约，换成本书的源码及独立的输出路径。保留带 SHA-256 的 dep-info 输出，runner 用它核对程序是否确实参与了该次编译。参见[模板的项目与操作登记](../.chrono-harness/projects.json)。
+2. 用 `scripts` 或 `projects` 登记程序与测试，以及实际运行的工具和参数。分片采用根项目登记的格式。程序和测试脚本分别用 `test_script` 和 `tests_for` 指向对方。需要新所有者时在该片的 `owners` 中声明。
+3. 在 `execution_plans` 中用测试 ID 登记有序的操作列表、超时和输出上限。用 `test_costs` 记录该测试的成本。用 `unit_tests` 将计划分给模板已有单元。例如，转子实验的分配为 `{"book": ["test:arc-rotor-readout"]}`。一个计划只分给一个单元。操作或计划与上游重名时，登记器会给出两个定义的位置。
+4. 用 `mise run harness-check --list` 核对文件变更选中的测试。在提交上运行宿主的原生检查，核对编译器记录的输入、操作输出及单元报告。缺少程序分类时，调度器会报告该程序的具体路径。转子实验的证明读取卡片实际加载的 JavaScript，运行时逐行核对 16 行读数。把第一行的 3/13 改为 4/13 后，程序会报告读数与证明给出的结果不符。[书库用例及正反例](https://github.com/the-omega-institute/trureturing-books-template/issues/272#issuecomment-7379562924)
+
+
+转子实验分片中的计划和分配如下。操作名分别对应前面登记的准备、编译证明、核对实际读数和 JavaScript 测试。
+
+```json
+{
+  "execution_plans": {
+    "test:arc-rotor-readout": {
+      "operations": ["prepare.arc-rotor", "verify.arc-rotor", "exercise.arc-rotor", "test.arc-rotor-readout"],
+      "timeout_seconds": 300,
+      "output_limit_bytes": 2097152
+    }
+  },
+  "test_costs": [{"test": "arc-rotor-readout", "cost": "unmeasured"}],
+  "unit_tests": {"book": ["test:arc-rotor-readout"]}
+}
+```
+
+A book can keep its proof sources, file classifications, project or script actions, execution plans, and CI unit assignments in its own files. A plan names the operations that verify the program and exercise its observable behavior. Bind each plan to an existing unit using `unit_tests`. The registration judge evaluates each Git endpoint independently and reports both locations when declarations collide.
 
 ## 2. 升级
 

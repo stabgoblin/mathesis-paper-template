@@ -1,4 +1,5 @@
 use vstd::prelude::*;
+mod markup;
 
 verus! {
 
@@ -101,13 +102,20 @@ def write_catalogue(path, page):
 
 #[verifier::external]
 fn verify_boundary() {
+    markup::verify();
     // Run the real test modules only after comparing their live inputs with
     // the bytes read by this compilation. The native dep-info binds these
     // same inputs to the fixed candidate.
-    let sources: [(&str, &[u8]); 3] = [
+    let sources: [(&str, &[u8]); 9] = [
         (PROJECTION, include_bytes!("../../tools/tbook/publication_boundary.py")),
         (PRODUCER, include_bytes!("../../tools/tbook/site.py")),
         (SITE_TEST, include_bytes!("../../tools/tests/test_site.py")),
+        ("tools/tests/test_template.py", include_bytes!("../../tools/tests/test_template.py")),
+        ("tools/tbook/config.py", include_bytes!("../../tools/tbook/config.py")),
+        ("theme/site/site.js", include_bytes!("../../theme/site/site.js")),
+        ("tools/tests/test_core.py", include_bytes!("../../tools/tests/test_core.py")),
+        ("tools/tbook/html.py", include_bytes!("../../tools/tbook/html.py")),
+        ("theme/mdbook/tr-book.js", include_bytes!("../../theme/mdbook/tr-book.js")),
     ];
     for (path, bytes) in sources {
         assert_eq!(std::fs::read(path).expect(path).as_slice(), bytes, "{path} differs from the compiled input");
@@ -127,10 +135,15 @@ fn verify_boundary() {
         .env("PYTHONPYCACHEPREFIX", cache)
         .args([
             "-B", "-m", "unittest", "-v",
+            "test_core.ConfigTests.test_default_language_uses_an_enabled_language",
+            "test_site.SiteBuildTest.test_default_language_applies_to_neutral_pages",
+            "test_site.SharedLanguageTest.test_query_beats_choice_and_each_page_uses_its_own_default",
             "test_site.SiteBuildTest.test_full_build",
             "test_site.SiteBuildTest.test_language_routes_do_not_overwrite_a_book_with_the_same_slug",
             "test_site.SiteBuildTest.test_casefolded_configured_slug_reserves_the_language_route",
             "test_site.SiteBuildTest.test_single_language_site_has_no_localized_catalogues",
+            "test_site.SiteBuildTest.test_reader_language_links_use_relative_chapter_paths",
+            "test_template.NoBooksTests.test_empty_library_discards_the_host_lock",
             "test_site.SiteBuildTest.test_post_build_receives_catalogue_digests_before_changes",
             "test_site.SiteBuildTest.test_only_rebuilds_media",
         ])

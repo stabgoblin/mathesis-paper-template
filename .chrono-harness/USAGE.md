@@ -12,13 +12,17 @@
 
 用 `mise exec -- chrono-pr pr-reminders` 查看本地提醒，再运行 `mise exec -- chrono-pr pr-status --pr NUMBER --head-sha SHA` 查询 GitHub。
 
-首次设置由绿色模板的 bootstrap 读取当前检出的 `origin` 和默认分支。维护者调整选项时，在干净工作区运行 `uvx --from copier copier update --defaults --vcs-ref :current: --answers-file .chrono-harness/template-answers.yml`，再运行 `mise run harness-setup`。新建书库先提交首次安装生成的宿主答案。[模板升级说明](../docs/UPGRADING.md) · [上游安装说明](https://github.com/chrono-harness/chrono-harness-template/blob/v0.1.10/.chrono-harness/USAGE.md)
+首次设置读取当前检出的 `origin` 和默认分支。书库模板使用 Copier 9.19.1 从 [官方源](https://github.com/chrono-harness/chrono-harness-copier/tree/9ddce56f99b8fad7182ea9de779f69a10433c957) 更新共用文件。本模板选用简体中文，采用的标签和宿主选项存于 `.chrono-harness/template-answers.yml`。书库下游使用 `./tbook template update` 接收托管清单。[模板升级说明](../docs/UPGRADING.md)
+
+Linux 与 macOS 的配置按操作登记已核实的工具、运行时和未决输入。本阶段的日常检查仍由 `.chrono-harness/ci/check.json` 选择。
 
 ## 从改动到下游采用
 
-在仓库根目录用 `mise run harness-check --list` 查看变更路径、FILEMAP 的依赖边和书库选测结果。用 `mise run harness-check` 执行所选检查。工作区默认与 `origin/main` 的分支点比较，包括未提交文件。可用 `--base <ref>` 指定基线。CI 的 Harness setup 作业取实际两个 Git 端点运行同一文件判官，书籍测试由原有 CI 矩阵执行。
+在仓库根目录用 `mise run harness-check --list` 查看变更路径、FILEMAP 的依赖边和书库选测结果。用 `mise run harness-check` 执行所选检查。工作区默认与 `origin/main` 的分支点比较，包括未提交文件。可用 `--base <ref>` 指定基线。CI 在 PR 合并候选和实际默认分支的 push 上运行 Linux 安装、宿主绑定和 FILEMAP 检查。首次安装、安装输入变化和手动恢复会额外验证 macOS arm64；模板发布标签复用同一提交的默认分支安装结果。书籍测试由原有 CI 矩阵执行。原生文件检查在干净的 PR 合并树上核对两个父提交、已安装的 CI 工作流和已登记的必需检查；符合时，工具浏览器和可视化套件的执行结果见该 PR 的必需 `Check`，原生作业继续执行所选单元测试。自定义工作流、其他事件和本地检查执行各自的完整选测。
 
-`.chrono-harness/FILEMAP.json` 逐文件登记模板维护责任、成本与消费边。`runtime-input` 指向读取它的文件，`test-execution` 指向书库选测、模板分发清单或首次设置的 Verus 验证。上游新增托管文件时同步登记。书库自有章节、模板层和附加文件进入该书库自己的 `tbook` 选测流程；结果中的书名、测试和导出格式来自实际书库。删除文件与边时同时读取基线。
+模板发布 `.chrono-harness/FILEMAP.json`。下游可在同目录的 `filemap.project.json` 登记自有文件，或按团队分成多个 `filemap.*.json`。登记判官按每个端点读取这些文件。运行 `mise run harness-check --list` 查看漏登、失效路径和所选检查。[迁移与示例](../docs/UPGRADING.md#下游文件登记)
+
+The template ships the root FILEMAP. Keep your own rows in sibling files named `filemap.*.json`, such as `.chrono-harness/filemap.project.json`. The registration judge reads them at each endpoint. Run `mise run harness-check --list` to see the selected checks.
 
 开 PR 用 `mise exec -- chrono-pr pr-open`，按上节的 `pr-status` 核对候选提交。合入并部署后运行 `mise run harness-accept --pr <编号>`，核对该 PR 的落地提交、宿主安装与 Pages 的具体成功作业和步骤。模板发版使用现有 tag 工作流；在下游升级 PR 合入后，加上 `--release vX.Y.Z` 比较该提交安装的模板清单与上游 tag，按 Release 缓存清单核验附件摘要。命令向 stdout 写入证据链接，缺少对应运行、版本不一致或原始检查失败时以非零状态退出。
 
