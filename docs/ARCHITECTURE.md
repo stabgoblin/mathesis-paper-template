@@ -57,7 +57,8 @@ skills/                   内置 agent skills（.claude/skills → ../skills）
 | --- | --- |
 | `[site] repo` | GitHub 仓库 `owner/name`；留空时 CI 用 `GITHUB_REPOSITORY`，本地由 git remote 推断（`TBOOK_REPO` 优先） |
 | `[site] base_url` | Pages 根地址，PDF/EPUB 的外链用它拼绝对地址；留空则由 `repo` 推断（`TBOOK_BASE_URL` 优先） |
-| `[site] languages` | 站点界面语言，第一个为默认语言，不得重复；默认 `["zh", "en"]` |
+| `[site] languages` | 站点界面语言，不得重复，默认 `["zh", "en"]` |
+| `[site] default_language` | 书目和书籍主页首次访问的语言。可指定 `languages` 中的任一语言。省略时选 `en`，未启用 `en` 时取首项 |
 | `[site.title]`、`[site.tagline]` | 站名与标语，每种语言一行 |
 | `[site] logo`、`[site] branch` | 可选：站点品牌（§6）；“建议修改”链接指向的分支（§5） |
 | `[site] pdf_release_only` | 设为 `true` 后随 Release 导出并发布 PDF。Pages 使用已发布的附件链接。默认关闭 |
@@ -216,7 +217,7 @@ _site/                              GitHub Pages 产物（见 §6）
 .cache/artifacts/<target>/<unit>/<key>/  构建缓存的本地存储（git 忽略，见 §5.1）：entry.json 与 files/<i>/
 ```
 
-HTML 专有选项：`book.toml` 的 `[html] section-labels = true` 恢复 mdBook 侧栏的 “1.2.” 编号（默认关闭，因为标题已写“第一章 / Chapter 1”）；`site.toml` 的 `[site] branch = "main"` 决定“建议修改”链接指向的分支；链接指向 `books/<slug>/<lang>/<章节>.md`（mdBook 写出的 `src/` 前缀在构建后去掉），生成的验证账本页没有该链接。语言切换按 `_site/<slug>/<lang>/` 的布局链接到 `../<lang>/<同一页>`。
+HTML 专有选项：`book.toml` 的 `[html] section-labels = true` 恢复 mdBook 侧栏的 “1.2.” 编号（默认关闭，因为标题已写“第一章 / Chapter 1”）；`site.toml` 的 `[site] branch = "main"` 决定“建议修改”链接指向的分支；链接指向 `books/<slug>/<lang>/<章节>.md`（mdBook 写出的 `src/` 前缀在构建后去掉），生成的验证账本页没有该链接。语言下拉菜单使用原生 HTML，正文的相对链接按 `_site/<slug>/<lang>/` 的布局打开另一版的同一页。浏览器启用脚本时，链接还会保留查询参数和锚点。
 
 环境变量：`MDBOOK`（mdBook 路径）、`PANDOC`、`PW_CHROMIUM_PATH`（已有的 Chromium）、`TBOOK_EPUBCHECK=1|warn|0`、`TBOOK_SLIDES_NO_PDF=1`（不导出、不发布幻灯片 PDF；`slides.publish` 会去掉章节卡片中指向未发布 PDF 的链接）、`TBOOK_SLIDES_NO_CHECK=1`、`SOURCE_DATE_EPOCH`（可复现的时间戳）、`TBOOK_REPO` / `TBOOK_BASE_URL`（覆盖仓库与站点地址）、`TRURETURING_DIR`（本地 trureturing 检出）、`TRURETURING_TOKEN`（读取私有 trureturing；GitHub API 也依次用 `GITHUB_TOKEN`、`GH_TOKEN`）、`TBOOK_LANG=zh|en`（模板升级摘要语言）。
 
@@ -315,7 +316,7 @@ manifest.json              机器可读清单（schema trureturing-books.site.v1
                            <deck>/<slug>-<deck>-<lang>.pdf
 ```
 
-`manifest.json` 字段：`generated_at`、`site{title,languages,base_url,repo}`、`template{name,version}`、`trureturing{repo,commit,branch}`、`formalization_requests`（按 issue 汇总 DOI/源仓库、定位、书籍/结果及去重计数）、`books[{slug, version, code, title{lang}, editions[{lang,bcp47,primary,html}], landing, verified, open, declarations[], media{viz,films,slides}, files[{path,size,sha256,kind(pdf|epub|cover|slides-pdf),lang,variant}]}]`。设置 `SOURCE_DATE_EPOCH` 可使 `generated_at` 可复现。
+`manifest.json` 字段：`generated_at`、`site{title,languages,default_language,base_url,repo}`、`template{name,version}`、`trureturing{repo,commit,branch}`、`formalization_requests`（按 issue 汇总 DOI/源仓库、定位、书籍/结果及去重计数）、`books[{slug, version, code, title{lang}, editions[{lang,bcp47,primary,html}], landing, verified, open, declarations[], media{viz,films,slides}, files[{path,size,sha256,kind(pdf|epub|cover|slides-pdf),lang,variant}]}]`。设置 `SOURCE_DATE_EPOCH` 可使 `generated_at` 可复现。
 
 完整站点组装会把可选的 `static/` 文件按相对路径复制到 `_site/`，例如 `static/cinema/index.html` 发布为 `_site/cinema/index.html`。宿主也可以在 `site.toml` 中选择自己的文件或已安装模板层的文件。
 
@@ -339,7 +340,7 @@ project = "pages/chrono"
 
 所有站内链接都是相对链接（站点挂在 `/<repo>/` 下）。`./tbook serve` 在同样的子路径下预览（`TBOOK_SERVE_HOST=0.0.0.0` 可供局域网访问）；`./tbook build site --book x` 只装配选定的书；`./tbook build viz|films [--book x]` 重新发布所选书籍的对应媒体，书目与 `manifest.json` 列出 `_site/` 中已有的全部书。每次站点构建都会移除被 `[books] hide` 隐藏的书籍产物。媒体发布失败时，站点其余部分仍会写出，命令以非零退出。
 
-mdBook 的 `<lang>/print.html` 不改写 iframe 的 `src` 与 video 的 `poster`；媒体块把相对本书的目标写在 `data-tr-src` / `data-tr-poster`，`site.publish_html` 据此修正。书库首页、书籍落地页、独立可视化、视频索引和幻灯片索引通过 localStorage 的 `tr-lang` 记住语言偏好。书库和书籍主页优先使用路径指定的语言，其次读取旧链接中的 `?lang=`，跳转时保留其他查询参数及锚点。双语媒体界面从 `?lang=` 读取指定语言。书籍正文由版本路径确定语言，双语书的正文会保存当前版本的语言，返回书籍首页的链接也会携带该语言。嵌入正文的可视化使用正文传入的语言，静帧捕获使用构建参数。
+mdBook 的 `<lang>/print.html` 不改写 iframe 的 `src` 与 video 的 `poster`；媒体块把相对本书的目标写在 `data-tr-src` / `data-tr-poster`，`site.publish_html` 据此修正。书库首页、书籍落地页、独立可视化、视频索引和幻灯片索引通过 localStorage 的 `tr-lang` 记住语言偏好。书库和书籍主页优先使用路径指定的语言，其次读取旧链接中的 `?lang=`，跳转时保留其他查询参数及锚点。没有指定语言的链接先采用读者已保存的选择，首次访问采用站点默认语言。双语媒体界面从 `?lang=` 读取指定语言。书籍正文由版本路径确定语言，双语书的正文会保存当前版本的语言，返回书籍首页的链接也会携带该语言。嵌入正文的可视化使用正文传入的语言，静帧捕获使用构建参数。
 
 ## 7. Python 组件接口
 
