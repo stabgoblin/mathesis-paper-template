@@ -4,8 +4,8 @@
   "enforcement": "enabled",
   "runner": {
     "path": ".chrono-harness/bin/chrono-harness",
-    "version": "0.1.36",
-    "sha256": "23e8643e58db6dfa31088c1200f91c309c11e3502616e8f59afb00c28cecec61"
+    "version": "0.1.40",
+    "sha256": "5d5655b36df0c9806f48093579d817a78fa4076491844511c02365c4963eafd6"
   },
   "registries": {
     "judges": ".chrono-harness/judges-linux-x86_64.json",
@@ -19,7 +19,7 @@
       ".chrono-harness/bin/chrono-harness",
       "check"
     ],
-    "profile": ".chrono-harness/ci/check.json",
+    "profile": ".chrono-harness/config.json",
     "inputs": {
       "local": {
         "operation": "prepare.check.local",
@@ -70,9 +70,11 @@
       "GITHUB_EVENT_NAME",
       "GITHUB_EVENT_PATH",
       "CHRONO_WORKFLOW_REVISION",
+      "GITHUB_WORKFLOW_REF",
       "GITHUB_REPOSITORY",
       "PANDOC",
       "TBOOK_PYTHON",
+      "TBOOK_REPLAY_PYTHON_SHA256",
       "JAVA_HOME",
       "PLAYWRIGHT_BROWSERS_PATH",
       "RUSTUP_TOOLCHAIN",
@@ -98,7 +100,7 @@
         "id": "installed-registration",
         "location": ".chrono-harness/bin/chrono-judge-registration",
         "presence": "present",
-        "sha256": "8e920ee83816d463df114be6fa8d772a90547935d9ba7475335dbdb979f02fab"
+        "sha256": "955965f6d9219c6a87a35258523de053e3e7a0f60f9ddbcf270978ef4d728e6f"
       },
       {
         "id": "installed-filemap",
@@ -110,7 +112,7 @@
         "id": "installed-projects",
         "location": ".chrono-harness/bin/chrono-judge-projects",
         "presence": "present",
-        "sha256": "fa233bef640332c2e87a346e04fb7e213b91eb3e9cad2b17a87cae28a1b3611c"
+        "sha256": "7d18968b673b2ba6e0f23ebe06f3ea292b5bc4afd2b4a8bcf873a170065bd7cd"
       },
       {
         "id": "installed-routes",
@@ -134,37 +136,37 @@
         "id": "installed-workflow",
         "location": ".chrono-harness/bin/chrono-judge-workflow",
         "presence": "present",
-        "sha256": "3b1a6c07c64ea01c7ef184d03e24b1d25916a3546d12043bb87d644687840f43"
+        "sha256": "29489a902f3534cf7d83273450c7841d3cca00ea84691035f1e7fbcee398e65f"
       },
       {
         "id": "installed-inputs",
         "location": ".chrono-harness/bin/chrono-inputs",
         "presence": "present",
-        "sha256": "0bf060c7fffcfc875110a2f86154c40e2101849f6fcbfbab8e449344abdb8c47"
+        "sha256": "b714ee3aab20a44182bcef31115a4d3ca69488275d63962c76552055e9788b4d"
       },
       {
         "id": "installed-harness",
         "location": ".chrono-harness/bin/chrono-harness",
         "presence": "present",
-        "sha256": "23e8643e58db6dfa31088c1200f91c309c11e3502616e8f59afb00c28cecec61"
+        "sha256": "5d5655b36df0c9806f48093579d817a78fa4076491844511c02365c4963eafd6"
       },
       {
         "id": "installed-worktree",
         "location": ".chrono-harness/bin/chrono-worktree",
         "presence": "present",
-        "sha256": "0f04a8c043a481bdea991676fe9d3ea6fba281169f0924432c3b0261d9141b72"
+        "sha256": "482b68770ace675907d2c8aa3f97fc56b903835c30fb09204de20821b7521ca7"
       },
       {
         "id": "installed-ci",
         "location": ".chrono-harness/bin/chrono-ci",
         "presence": "present",
-        "sha256": "9449a26f426afa1e6e28d8ccb22dce255978294a02fa9621dfc7502c67047bd0"
+        "sha256": "943a0e2050f784224e70d3552f145fc9ba0232588340723e2ff2c452dca88923"
       },
       {
         "id": "installed-judge-ci",
         "location": ".chrono-harness/bin/chrono-judge-ci",
         "presence": "present",
-        "sha256": "e46c975f79c843bead30398f63630bcbbb4fd60fd698ee15243ee7ad55377794"
+        "sha256": "967188eba4bfdf53d0baba656cdf8abaacd32f2324d1c888d609aeae5b2dd8ad"
       },
       {
         "id": "proof-shell",
@@ -643,10 +645,10 @@
         "sha256": "56c3c20b4d2af566b77eb6db555c8ede2ee2b3499a345b0ce058267c8cbd2211"
       },
       {
-        "id": "ubuntu-native-proof-runtime",
-        "location": ".chrono-harness/verification/ubuntu-proof-runtime.json",
+        "id": "proof-python-runtime",
+        "location": ".chrono-harness/verification/proof-python.py",
         "presence": "present",
-        "sha256": "ba46b9a27795ca26f1593698061a640e2656acd54ff640a0f92763333a5708f4"
+        "sha256": "9412d0e01367916a83cde94c67211259e834f6d9f749785230d5c46592cbd071"
       }
     ],
     "credential_environment": [
@@ -758,6 +760,7 @@
           "environment:GITHUB_EVENT_NAME",
           "environment:GITHUB_EVENT_PATH",
           "environment:CHRONO_WORKFLOW_REVISION",
+          "environment:GITHUB_WORKFLOW_REF",
           "environment:GITHUB_REPOSITORY",
           "environment:PANDOC",
           "environment:TBOOK_PYTHON",
@@ -792,6 +795,7 @@
           "environment:GITHUB_EVENT_NAME",
           "environment:GITHUB_EVENT_PATH",
           "environment:CHRONO_WORKFLOW_REVISION",
+          "environment:GITHUB_WORKFLOW_REF",
           "environment:GITHUB_REPOSITORY",
           "environment:CHRONO_CI_DETECTION",
           "environment:CHRONO_CI_NEEDS",
@@ -886,12 +890,11 @@
         "kind": "fixed-book-command-launcher",
         "inputs": [
           "tool:git",
-          "tool:mise",
-          "input:installed-mise",
           "tool:python3",
           "environment:GITHUB_REPOSITORY",
           "environment:PATH",
-          "environment:TMPDIR"
+          "environment:TMPDIR",
+          "tool:book-check"
         ]
       },
       {
@@ -900,12 +903,11 @@
         "kind": "fixed-book-command-launcher",
         "inputs": [
           "tool:git",
-          "tool:mise",
-          "input:installed-mise",
           "tool:python3",
           "environment:GITHUB_REPOSITORY",
           "environment:PATH",
-          "environment:TMPDIR"
+          "environment:TMPDIR",
+          "tool:book-check"
         ]
       },
       {
@@ -1101,35 +1103,45 @@
         ]
       },
       {
-        "id": "copier-install-ubuntu-runtime",
+        "id": "copier-install-python-runtime",
         "consumer": "test:copier-install",
-        "kind": "verified-native-proof-runtime",
+        "kind": "selected-python-proof-runtime",
         "inputs": [
-          "input:ubuntu-native-proof-runtime"
+          "input:proof-python-runtime",
+          "environment:PATH",
+          "environment:TBOOK_PYTHON",
+          "environment:TBOOK_REPLAY_PYTHON_SHA256"
         ]
       },
       {
-        "id": "setup-proof-ubuntu-runtime",
-        "consumer": "test:setup-proof",
-        "kind": "verified-native-proof-runtime",
-        "inputs": [
-          "input:ubuntu-native-proof-runtime"
-        ]
-      },
-      {
-        "id": "harness-projections-ubuntu-runtime",
+        "id": "harness-projections-python-runtime",
         "consumer": "test:harness-projections",
-        "kind": "verified-native-proof-runtime",
+        "kind": "selected-python-proof-runtime",
         "inputs": [
-          "input:ubuntu-native-proof-runtime"
+          "input:proof-python-runtime",
+          "environment:PATH",
+          "environment:TBOOK_PYTHON",
+          "environment:TBOOK_REPLAY_PYTHON_SHA256"
         ]
       },
       {
-        "id": "filemap-inventory-ubuntu-runtime",
+        "id": "filemap-inventory-python-runtime",
         "consumer": "test:filemap-inventory",
-        "kind": "verified-native-proof-runtime",
+        "kind": "selected-python-proof-runtime",
         "inputs": [
-          "input:ubuntu-native-proof-runtime"
+          "input:proof-python-runtime",
+          "environment:PATH",
+          "environment:TBOOK_PYTHON",
+          "environment:TBOOK_REPLAY_PYTHON_SHA256"
+        ]
+      },
+      {
+        "id": "setup-mise",
+        "consumer": "script:setup",
+        "kind": "installed-setup-tool",
+        "inputs": [
+          "tool:mise",
+          "input:installed-mise"
         ]
       },
       {
@@ -1382,6 +1394,12 @@
           ]
         },
         {
+          "consumer": "script:setup",
+          "domains": [
+            "setup-mise"
+          ]
+        },
+        {
           "consumer": "test:site-media",
           "domains": [
             "reading-address-toolchain",
@@ -1582,9 +1600,9 @@
           "domain": "execution-environment",
           "state": "bound",
           "bindings": [
-            "copier-install-ubuntu-runtime"
+            "copier-install-python-runtime"
           ],
-          "reason": "Ubuntu package and Rust component contents checked by the selected native proof operation"
+          "reason": "The selected interpreter, loaded CPython image and standard library are identified in the operation receipt. An explicit Python replay compares this identity before running the command. System-wide runtime equivalence is unestablished."
         },
         {
           "consumer": "test:template-manifest",
@@ -1600,27 +1618,28 @@
           "domain": "execution-environment",
           "state": "bound",
           "bindings": [
-            "setup-proof-ubuntu-runtime"
+            "setup-proof-toolchain",
+            "setup-proof-linux-link"
           ],
-          "reason": "Ubuntu package and Rust component contents checked by the selected native proof operation"
+          "reason": "The setup proof executes the registered Verus compiler, Rust toolchain, Linux linker and shell tools."
         },
         {
           "consumer": "test:harness-projections",
           "domain": "execution-environment",
           "state": "bound",
           "bindings": [
-            "harness-projections-ubuntu-runtime"
+            "harness-projections-python-runtime"
           ],
-          "reason": "Ubuntu package and Rust component contents checked by the selected native proof operation"
+          "reason": "The selected interpreter, loaded CPython image and standard library are identified in the operation receipt. An explicit Python replay compares this identity before running the command. System-wide runtime equivalence is unestablished."
         },
         {
           "consumer": "test:filemap-inventory",
           "domain": "execution-environment",
           "state": "bound",
           "bindings": [
-            "filemap-inventory-ubuntu-runtime"
+            "filemap-inventory-python-runtime"
           ],
-          "reason": "Ubuntu package and Rust component contents checked by the selected native proof operation"
+          "reason": "The selected interpreter, loaded CPython image and standard library are identified in the operation receipt. An explicit Python replay compares this identity before running the command. System-wide runtime equivalence is unestablished."
         },
         {
           "consumer": "test:copier-install",
@@ -1630,6 +1649,15 @@
             "copier-installer-wheels"
           ],
           "reason": "Pip verifies each permitted binary distribution against the registered lock."
+        },
+        {
+          "consumer": "script:setup",
+          "domain": "setup-mise",
+          "state": "bound",
+          "bindings": [
+            "setup-mise"
+          ],
+          "reason": "install.template-setup runs the registered mise executable."
         },
         {
           "consumer": "test:site-media",
@@ -1678,7 +1706,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "git version 2.56.1"
+      "expected_version": null
     },
     {
       "id": "mise",
@@ -1705,7 +1733,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-judge-registration 0.1.29"
+      "expected_version": "chrono-judge-registration 0.1.38"
     },
     {
       "id": "chrono-judge-mixed",
@@ -1723,7 +1751,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-judge-projects 0.1.19"
+      "expected_version": "chrono-judge-projects 0.1.23"
     },
     {
       "id": "chrono-judge-routes",
@@ -1741,7 +1769,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-judge-ci 0.1.22"
+      "expected_version": "chrono-judge-ci 0.1.23"
     },
     {
       "id": "chrono-harness",
@@ -1750,7 +1778,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-harness 0.1.36"
+      "expected_version": "chrono-harness 0.1.40"
     },
     {
       "id": "sh",
@@ -1769,7 +1797,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-worktree 0.1.25"
+      "expected_version": "chrono-worktree 0.1.26"
     },
     {
       "id": "chrono-ci",
@@ -1778,7 +1806,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-ci 0.1.19"
+      "expected_version": "chrono-ci 0.1.20"
     },
     {
       "id": "verus",
@@ -1814,7 +1842,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-judge-workflow 0.1.14"
+      "expected_version": "chrono-judge-workflow 0.1.15"
     },
     {
       "id": "chrono-inputs",
@@ -1823,25 +1851,27 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-inputs 0.1.11"
+      "expected_version": "chrono-inputs 0.1.16"
     },
     {
       "id": "python3",
       "program": "python3",
       "resolution": "PATH-once",
       "version_argv": [
-        "--version"
+        "-c",
+        "import sys\nif sys.version_info < (3, 11):\n    sys.exit(f'Python >=3.11 required, found {sys.version.split()[0]} at {sys.executable}')\nprint('Python >=3.11')"
       ],
-      "expected_version": "Python 3.12.3"
+      "expected_version": "Python >=3.11"
     },
     {
       "id": "node",
       "program": "node",
       "resolution": "PATH-once",
       "version_argv": [
-        "--version"
+        "-e",
+        "const [major, minor] = process.versions.node.split('.').map(Number);\nif (major < 22 || (major === 22 && minor < 12)) {\n  console.error('Node.js >=22.12 required, found ' + process.version + ' at ' + process.execPath);\n  process.exit(1);\n}\nconsole.log('Node.js >=22.12');"
       ],
-      "expected_version": "v22.23.5"
+      "expected_version": "Node.js >=22.12"
     },
     {
       "id": "docker",
@@ -1851,6 +1881,15 @@
         "--version"
       ],
       "expected_version": "Docker version 28.0.4, build b8034c0"
+    },
+    {
+      "id": "book-check",
+      "program": "tools/ci/harness_check.py",
+      "resolution": "PATH-once",
+      "version_argv": [
+        "--version"
+      ],
+      "expected_version": "tbook harness-check 1"
     }
   ],
   "semantic_fields": [],
@@ -2090,19 +2129,7 @@
       "tracked": false
     },
     {
-      "path": "theme/generated/tokens.css",
-      "owner": "publication",
-      "kind": "build-output",
-      "tracked": false
-    },
-    {
-      "path": "theme/generated/tokens.mjs",
-      "owner": "publication",
-      "kind": "build-output",
-      "tracked": false
-    },
-    {
-      "path": "theme/generated/tokens.typ",
+      "path": "theme/generated/",
       "owner": "publication",
       "kind": "build-output",
       "tracked": false
@@ -2156,28 +2183,18 @@
       "book": {
         "tests": [
           "test:tbook",
-          "test:template-manifest",
-          "test:filemap-inventory"
+          "test:template-manifest"
         ],
         "report_path": ".chrono-harness/state/book/check.json"
       },
       "publication": {
         "tests": [
-          "test:harness-projections"
-        ],
-        "report_path": ".chrono-harness/state/publication/check.json"
-      },
-      "reading-address": {
-        "tests": [
-          "test:site-media"
-        ],
-        "report_path": ".chrono-harness/state/reading-address/check.json"
-      },
-      "paper-policy": {
-        "tests": [
+          "test:harness-projections",
+          "test:filemap-inventory",
+          "test:site-media",
           "test:paper-policy-tests"
         ],
-        "report_path": ".chrono-harness/state/paper-policy/check.json"
+        "report_path": ".chrono-harness/state/publication/check.json"
       }
     },
     "shared_operations": {},
