@@ -231,7 +231,7 @@
     {
       "id": "mathesis-paper-policy",
       "language": "rust",
-      "path": "docs/layer-mathesis/native/src/policy.rs",
+      "path": "docs/layer-mathesis/native/src/lib.rs",
       "test_script": "paper-policy-tests",
       "actions": {
         "verify": {
@@ -246,7 +246,7 @@
             "--output-json",
             "--compile",
             "--emit=link={operation_state}/verify.paper-policy.rlib,dep-info={operation_state}/verify.paper-policy.rlib.d",
-            "docs/layer-mathesis/native/src/policy.rs",
+            "docs/layer-mathesis/native/src/lib.rs",
             "-o",
             "{operation_state}/verify.paper-policy.rlib",
             "-Zchecksum-hash-algorithm=sha256"
