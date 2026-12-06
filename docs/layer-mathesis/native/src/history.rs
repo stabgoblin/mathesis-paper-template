@@ -110,12 +110,16 @@ pub fn emit(root: &Path, out: &Path, work: &str) -> Result<Value> {
     // Check every collision before copying any historical file.
     for (name, expected) in object(&hashes)? {
         let dest = safe(out, name)?;
-        if present(&dest) {
-            require(
-                dest.is_file() && digest(&dest)? == string(expected)?,
-                "built content conflicts with a historical version",
-            )?;
-        }
+        let exists = present(&dest);
+        let actual = if exists && dest.is_file() {
+            Some(digest(&dest)?)
+        } else {
+            None
+        };
+        require(
+            crate::policy::may_restore(exists, actual.as_deref(), string(expected)?),
+            "built content conflicts with a historical version",
+        )?;
     }
     for name in object(&hashes)?.keys() {
         let dest = safe(out, name)?;

@@ -301,7 +301,7 @@ pub fn fill(layer: &Layer, root: &Path, args: Fill<'_>) -> Result<()> {
     )?;
     let book_dir = safe(root, &format!("books/{}", args.slug))?;
     require(
-        !present(&root.join("paper.json")) && !present(&book_dir),
+        crate::policy::fresh_paper(present(&root.join("paper.json")), present(&book_dir)),
         "paper is already populated; import a new publisher projection in a reviewed update",
     )?;
     require(
@@ -312,14 +312,7 @@ pub fn fill(layer: &Layer, root: &Path, args: Fill<'_>) -> Result<()> {
     for name in &names {
         let dest = safe(root, name)?;
         require(
-            !present(&dest)
-                || [
-                    "README.md",
-                    "CONTRIBUTING.md",
-                    "CHANGELOG.md",
-                    "LICENSES/CC-BY-4.0.txt",
-                ]
-                .contains(&name.as_str()),
+            crate::policy::may_import(present(&dest), name),
             format!("publisher import would overwrite {name}"),
         )?;
     }
@@ -482,28 +475,35 @@ pub fn check(layer: &Layer, root: &Path, complete: bool) -> Result<Option<Projec
         "site.post_build must run the Mathesis site postprocessor; apply the layer migration",
     )?;
     book::check(root, selected, &mapping, complete)?;
-    if complete || mapping["stage"] == "complete" {
-        require(
-            mapping["stage"] == "complete" && pending.is_empty(),
-            "book conversion is incomplete; release preparation refused",
-        )?;
-    }
+    require(
+        crate::policy::complete_enough(
+            complete,
+            mapping["stage"] == "complete",
+            !pending.is_empty(),
+        ),
+        "book conversion is incomplete; release preparation refused",
+    )?;
     println!("Mathesis check: {} version {}; {} generated hashes OK; identity/CFF/book OK; {} mapped results, {} pending claims; stage={}", string(&work["work"])?, work["current_version"], array(&p.manifest["generated_paths"])?.len(), results.len(), pending.len(), string(&mapping["stage"]) ?);
     Ok(Some(p))
 }
 pub fn zenodo_payload(root: &Path, output: &Path, tag: &str, p: &Projection) -> Result<()> {
     let work = &p.paper["work"];
-    require(
-        tag == format!("v{}", work["current_version"])
-            || tag
-                == format!(
-                    "{}-v{}",
-                    string(&work["repository_name"])?,
-                    work["current_version"]
-                ),
-        "release tag/version differs",
-    )?;
-    require(!present(output), "Zenodo artifact output already exists")?;
+    match crate::policy::release(
+        tag,
+        &format!("v{}", work["current_version"]),
+        &format!(
+            "{}-v{}",
+            string(&work["repository_name"])?,
+            work["current_version"]
+        ),
+        present(output),
+    ) {
+        crate::policy::Release::WrongTag => return Err(invalid("release tag/version differs")),
+        crate::policy::Release::OutputExists => {
+            return Err(invalid("Zenodo artifact output already exists"))
+        }
+        crate::policy::Release::Prepare => (),
+    }
     let creators: Vec<_> = array(&work["authors"])?
         .iter()
         .map(|a| {

@@ -6,6 +6,7 @@ pub mod layout;
 pub mod media;
 pub mod migration;
 pub mod paper;
+pub mod policy;
 pub mod proof;
 pub mod requests;
 pub mod site;

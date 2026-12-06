@@ -308,7 +308,8 @@ pub fn issues(layer: &Layer, root: &Path) -> Result<Vec<Issue>> {
     let selected = root.join("paper.json").exists();
     // The installed registry owns the standalone proof layout. Its presence is
     // not catalog selection, target admission or proof validation.
-    let proof_owner = selected || root.join(proof::REGISTRY).is_file();
+    let proof_owner =
+        crate::policy::owns_proof_layout(selected, root.join(proof::REGISTRY).is_file());
     let p = if selected {
         json(&safe(root, "paper.json")?)?
     } else {
@@ -733,19 +734,14 @@ pub fn tidy(
     let mut protected = vec![];
     for (name, rule) in issues(layer, root)? {
         let mut path = root.join(&name);
-        if !present(&path) {
-            protected.push((name, rule));
-            continue;
-        }
         let parts: Vec<_> = name.split('/').collect();
-        if parts.len() >= 2
+        let unowned_example = parts.len() >= 2
             && parts[0] == "books"
             && parts[1].starts_with("example-")
             && parts[1] != selected
-            && !contains(&rules, "reference_books", parts[1])
-        {
-            path = root.join("books").join(parts[1]);
-        } else if name == "books"
+            && !contains(&rules, "reference_books", parts[1]);
+
+        let owned = name == "books"
             || name.starts_with("books/")
             || contains(&rules, "record_metadata", &name)
             || name == ".mathesis"
@@ -757,10 +753,14 @@ pub fn tidy(
             || record_path(&name, &rules)
             || entries.contains(&name)
             || contains(&rules, "front", &name)
-            || name.starts_with("template.d/")
-        {
-            protected.push((name, rule));
-            continue;
+            || name.starts_with("template.d/");
+        match crate::policy::tidy(present(&path), unowned_example, owned) {
+            crate::policy::Tidy::Preserve => {
+                protected.push((name, rule));
+                continue;
+            }
+            crate::policy::Tidy::MoveExample => path = root.join("books").join(parts[1]),
+            crate::policy::Tidy::MoveEntry => (),
         }
         if !moves.iter().any(|p| path.starts_with(p)) {
             moves.retain(|p| !p.starts_with(&path));
@@ -803,7 +803,7 @@ pub fn tidy(
     for (n, r) in &protected {
         println!("PRESERVE {n}: {r}; owner repair required");
     }
-    if apply && !moves.is_empty() {
+    if crate::policy::apply_moves(apply, !moves.is_empty()) {
         let dest = match archive {
             Some(p) => {
                 fs::create_dir(&p)?;
