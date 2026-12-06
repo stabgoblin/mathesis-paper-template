@@ -9,9 +9,9 @@
     {"path": ".chrono-harness/ci/book-runtime-image", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": ".chrono-harness/ci/bootstrap.sh", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/check.yml"}, {"kind": "runtime-input", "to": "file:.chrono-harness/verification/check.sh"}, {"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/template_setup.rs", "operation": "verify.setup-source"}]}},
     {"path": ".chrono-harness/ci/check.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "data", "roots": []}},
-    {"path": ".chrono-harness/ci/github.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".chrono-harness/ci/github.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/native-file-checks.yml"}, {"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": ".chrono-harness/config-linux-x86_64.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
-    {"path": ".chrono-harness/config-macos-aarch64.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".chrono-harness/config-macos-aarch64.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:tools/tests/test_harness.py"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": ".chrono-harness/config.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": ".chrono-harness/install-tools.sh", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:copier-install"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/copier_install.rs", "operation": "verify.copier-source"}]}},
     {"path": ".chrono-harness/judges-linux-x86_64.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
@@ -19,11 +19,11 @@
     {"path": ".chrono-harness/pr-policy.json", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.chrono-harness/setup.sh"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": ".chrono-harness/projects.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "data", "roots": []}},
     {"path": ".chrono-harness/rules.json", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": ".chrono-harness/setup.sh", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.chrono-harness/verification/check.sh"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:setup-proof"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/template_setup.rs", "operation": "verify.setup-source"}]}},
+    {"path": ".chrono-harness/setup.sh", "owner": "setup", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.chrono-harness/verification/check.sh"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:setup-proof"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/template_setup.rs", "operation": "verify.setup-source"}]}},
     {"path": ".chrono-harness/template-answers.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:tools/ci/harness_release.py"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:copier-install"}], "verification": {"role": "data", "roots": []}},
     {"path": ".chrono-harness/verification/README.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": ".chrono-harness/verification/check-copier.py", "owner": "maintenance", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:copier-install"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/copier_install.rs", "operation": "verify.copier-source"}]}},
-    {"path": ".chrono-harness/verification/check.sh", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
+    {"path": ".chrono-harness/verification/check.sh", "owner": "setup-proof", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": ".chrono-harness/verification/copier-requirements.txt", "owner": "maintenance", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:copier-install"}], "verification": {"role": "data", "roots": []}},
     {"path": ".chrono-harness/verification/copier/.chrono-harness/ci/bootstrap.sh", "owner": "maintenance", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:copier-install"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/copier_install.rs", "operation": "verify.copier-source"}]}},
     {"path": ".chrono-harness/verification/copier/.chrono-harness/install-policy.sh", "owner": "maintenance", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:copier-install"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/copier_install.rs", "operation": "verify.copier-source"}]}},
@@ -69,23 +69,23 @@
     {"path": ".chrono-harness/verification/copier_install.rs", "owner": "maintenance", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:copier-install"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/copier_install.rs", "operation": "verify.copier-source"}]}},
     {"path": ".chrono-harness/verification/filemap_inventory.rs", "owner": "book-tools", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": ".chrono-harness/verification/markup.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
+    {"path": ".chrono-harness/verification/proof-python.py", "owner": "maintenance", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:copier-install"}, {"kind": "test-execution", "to": "test:filemap-inventory"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": ".chrono-harness/verification/proof-runtime.sh", "owner": "maintenance", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:copier-install"}, {"kind": "test-execution", "to": "test:filemap-inventory"}, {"kind": "test-execution", "to": "test:harness-projections"}, {"kind": "test-execution", "to": "test:setup-proof"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": ".chrono-harness/verification/publication_boundary.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
     {"path": ".chrono-harness/verification/template_setup.rs", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.chrono-harness/verification/check.sh"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:setup-proof"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/template_setup.rs", "operation": "verify.setup-source"}]}},
-    {"path": ".chrono-harness/verification/ubuntu-proof-runtime.json", "owner": "maintenance", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:copier-install"}, {"kind": "test-execution", "to": "test:filemap-inventory"}, {"kind": "test-execution", "to": "test:harness-projections"}, {"kind": "test-execution", "to": "test:setup-proof"}], "verification": {"role": "data", "roots": []}},
-    {"path": ".chrono-harness/verification/ubuntu-proof-runtime.py", "owner": "maintenance", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:copier-install"}, {"kind": "test-execution", "to": "test:filemap-inventory"}, {"kind": "test-execution", "to": "test:harness-projections"}, {"kind": "test-execution", "to": "test:setup-proof"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": ".chrono-harness/workflow.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": ".chrono-harness/worktree.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": ".claude/skills", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "symlink": "../skills"},
     {"path": ".config/mise/conf.d/.gitignore", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": ".config/mise/conf.d/books.toml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/check.yml"}, {"kind": "runtime-input", "to": "file:.github/workflows/template-release.yml"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "runtime-input", "to": "file:.github/workflows/file-checks.yml"}], "verification": {"role": "data", "roots": []}},
-    {"path": ".config/mise/conf.d/chrono-harness.toml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.chrono-harness/ci/github.json"}, {"kind": "runtime-input", "to": "file:tools/ci/harness_release.py"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "runtime-input", "to": "file:.config/mise/conf.d/selected-chrono-harness.toml"}, {"kind": "runtime-input", "to": "file:.github/workflows/file-checks.yml"}, {"kind": "runtime-input", "to": "file:.chrono-harness/install-tools.sh"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".config/mise/conf.d/chrono-harness.toml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/native-file-checks.yml"}, {"kind": "runtime-input", "to": "file:.chrono-harness/ci/github.json"}, {"kind": "runtime-input", "to": "file:tools/ci/harness_release.py"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "runtime-input", "to": "file:.config/mise/conf.d/selected-chrono-harness.toml"}, {"kind": "runtime-input", "to": "file:.github/workflows/file-checks.yml"}, {"kind": "runtime-input", "to": "file:.chrono-harness/install-tools.sh"}], "verification": {"role": "data", "roots": []}},
     {"path": ".config/mise/conf.d/selected-chrono-harness.toml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:copier-install"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/copier_install.rs", "operation": "verify.copier-source"}]}},
     {"path": ".config/mise/conf.d/template-bootstrap.toml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.chrono-harness/verification/check.sh"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:setup-proof"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/template_setup.rs", "operation": "verify.setup-source"}]}},
+    {"path": ".config/mise/config.books.toml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": ".editorconfig", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": ".github/ISSUE_TEMPLATE/bug.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
-    {"path": ".github/ISSUE_TEMPLATE/config.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": ".github/ISSUE_TEMPLATE/content.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
+    {"path": ".github/ISSUE_TEMPLATE/config.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".github/ISSUE_TEMPLATE/content.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": ".github/ISSUE_TEMPLATE/documentation.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": ".github/ISSUE_TEMPLATE/enhancement.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": ".github/ISSUE_TEMPLATE/question.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
@@ -95,18 +95,20 @@
     {"path": ".github/actions/resolve-lock/action.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": ".github/actions/setup/action.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": ".github/dependabot.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": ".github/pull_request_template.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
+    {"path": ".github/pull_request_template.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": ".github/roadmap.cjs", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/issue-roadmap.yml"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:copier-install"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/copier_install.rs", "operation": "verify.copier-source"}]}},
+    {"path": ".github/workflows/book-exports.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": ".github/workflows/check.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": ".github/workflows/ci.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": ".github/workflows/dependabot-auto-merge.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:copier-install"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/copier_install.rs", "operation": "verify.copier-source"}]}},
     {"path": ".github/workflows/file-checks.yml", "owner": "host", "surface": "membership", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
-    {"path": ".github/workflows/issue-roadmap.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
+    {"path": ".github/workflows/issue-roadmap.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": ".github/workflows/layer-mathesis-check.yml", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": ".github/workflows/layer-mathesis-kernel-acceptance.yml", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": ".github/workflows/layer-mathesis-zenodo.yml", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": ".github/workflows/lean-verify.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": ".github/workflows/pages.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
+    {"path": ".github/workflows/native-file-checks.yml", "owner": "host", "surface": "membership", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/file-checks.yml"}, {"kind": "test-execution", "to": "test:setup-proof"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".github/workflows/pages.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": ".github/workflows/pr-conventions.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": ".github/workflows/release.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": ".github/workflows/stable-dependencies.yml", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:copier-install"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/copier_install.rs", "operation": "verify.copier-source"}]}},
@@ -123,13 +125,13 @@
     {"path": "README.md", "owner": "host", "surface": "documentation", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
     {"path": "books/example-monograph/assets/.gitkeep", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/example-monograph/book.toml", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-monograph/en/README.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-monograph/en/SUMMARY.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-monograph/en/appendix-a-zeckendorf.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-monograph/en/ch01-golden-deficit.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-monograph/en/ch02-refutation-observation.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-monograph/en/ch03-refinement-memory.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-monograph/en/ch04-golden-word.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
+    {"path": "books/example-monograph/en/README.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-monograph/en/SUMMARY.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-monograph/en/appendix-a-zeckendorf.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-monograph/en/ch01-golden-deficit.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-monograph/en/ch02-refutation-observation.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-monograph/en/ch03-refinement-memory.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-monograph/en/ch04-golden-word.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/example-monograph/figures/carry-rules.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/example-monograph/figures/factor-skeleton.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/example-monograph/figures/golden-rotation.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
@@ -141,8 +143,8 @@
     {"path": "books/example-monograph/films/golden-deficit/script.json", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/example-monograph/slides/overview-academic/deck.toml", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/example-monograph/slides/overview-academic/slides.tex", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-monograph/slides/overview/slides.en.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-monograph/slides/overview/slides.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
+    {"path": "books/example-monograph/slides/overview/slides.en.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-monograph/slides/overview/slides.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/example-monograph/viz/golden-carry/fig-plus.en.paper.png", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/example-monograph/viz/golden-carry/index.html", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/example-monograph/viz/golden-carry/main.js", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
@@ -155,25 +157,25 @@
     {"path": "books/example-monograph/viz/tests/golden-carry.test.mjs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/example-monograph/viz/tests/phase-torus.test.mjs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/example-monograph/viz/visualizations.json", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-monograph/zh/README.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-monograph/zh/SUMMARY.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-monograph/zh/appendix-a-zeckendorf.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-monograph/zh/ch01-golden-deficit.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-monograph/zh/ch02-refutation-observation.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-monograph/zh/ch03-refinement-memory.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-monograph/zh/ch04-golden-word.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
+    {"path": "books/example-monograph/zh/README.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-monograph/zh/SUMMARY.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-monograph/zh/appendix-a-zeckendorf.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-monograph/zh/ch01-golden-deficit.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-monograph/zh/ch02-refutation-observation.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-monograph/zh/ch03-refinement-memory.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-monograph/zh/ch04-golden-word.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/example-primer/assets/.gitkeep", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/example-primer/book.toml", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-primer/en/README.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-primer/en/SUMMARY.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-primer/en/ch01-fibonacci.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-primer/en/ch02-lucas.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-primer/zh/README.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-primer/zh/SUMMARY.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-primer/zh/ch01-fibonacci.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
-    {"path": "books/example-primer/zh/ch02-lucas.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
+    {"path": "books/example-primer/en/README.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-primer/en/SUMMARY.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-primer/en/ch01-fibonacci.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-primer/en/ch02-lucas.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-primer/zh/README.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-primer/zh/SUMMARY.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-primer/zh/ch01-fibonacci.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/example-primer/zh/ch02-lucas.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "docs/ARCHITECTURE.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
-    {"path": "docs/AUTHORING.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
+    {"path": "docs/AUTHORING.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": "docs/CHANGELOG.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": "docs/CONTAINERS.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": "docs/FORMALIZATION-REQUESTS.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
@@ -243,7 +245,7 @@
     {"path": "docs/layer-mathesis/native/src/harness.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "docs/layer-mathesis/native/src/history.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "program", "roots": [{"path": "docs/layer-mathesis/native/src/lib.rs", "operation": "verify.paper-policy"}]}},
     {"path": "docs/layer-mathesis/native/src/layout.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "program", "roots": [{"path": "docs/layer-mathesis/native/src/lib.rs", "operation": "verify.paper-policy"}]}},
-    {"path": "docs/layer-mathesis/native/src/lib.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "program", "roots": [{"path": "docs/layer-mathesis/native/src/lib.rs", "operation": "verify.paper-policy"}]}},
+    {"path": "docs/layer-mathesis/native/src/lib.rs", "owner": "mathesis-paper-policy", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "program", "roots": [{"path": "docs/layer-mathesis/native/src/lib.rs", "operation": "verify.paper-policy"}]}},
     {"path": "docs/layer-mathesis/native/src/main.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "docs/layer-mathesis/native/src/media.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "docs/layer-mathesis/native/src/migration.rs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "runtime-input", "to": "file:.github/workflows/layer-mathesis-check.yml"}, {"kind": "test-execution", "to": "test:tbook"}]},
@@ -277,12 +279,12 @@
     {"path": "skills/book-release/SKILL.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "skills/book-slides/SKILL.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "skills/book-viz/SKILL.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "skills/book-write/SKILL.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
+    {"path": "skills/book-write/SKILL.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": "skills/layer-mathesis-paper-book/SKILL.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "skills/layer-mathesis-paper-media/SKILL.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "skills/layer-mathesis-paper-sync/SKILL.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:template.d/mathesis.manifest.json"}, {"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "skills/template-update/SKILL.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "skills/theorem-formalize/SKILL.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
+    {"path": "skills/theorem-formalize/SKILL.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": "skills/trureturing-pin/SKILL.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tbook", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "template-manifest.json", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
@@ -385,31 +387,34 @@
     {"path": "theme/viz/vendor/three.LICENSE", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "theme/viz/vendor/three.core.min.js", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "theme/viz/vendor/three.module.min.js", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
+    {"path": "tools/ci/book_exports.py", "owner": "tbook", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/ci/cache_store.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/ci/dependabot_manifest.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/dependabot-auto-merge.yml"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
+    {"path": "tools/ci/file_shards.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/file-checks.yml"}, {"kind": "runtime-input", "to": "file:tools/ci/harness_check.py"}, {"kind": "runtime-input", "to": "file:tools/ci/testing.py"}, {"kind": "runtime-input", "to": "file:tools/tests/test_file_shards.py"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/ci/films.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/ci/harness_accept.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/template-release.yml"}, {"kind": "runtime-input", "to": "file:tools/tests/test_harness.py"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/ci/harness_check.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/check.yml"}, {"kind": "runtime-input", "to": "file:tools/tests/test_harness.py"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/ci/harness_release.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/stable-dependencies.yml"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:copier-install"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/copier_install.rs", "operation": "verify.copier-source"}]}},
     {"path": "tools/ci/pages_rate.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/ci/pages_schedule.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/ci/plan.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
+    {"path": "tools/ci/plan.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:tools/ci/file_shards.py"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/ci/pr_conventions.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
+    {"path": "tools/ci/resolve-toolchain.sh", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/ci.yml"}, {"kind": "runtime-input", "to": "file:.github/workflows/pages.yml"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/ci/run.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/ci/stills.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/ci/testing.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
+    {"path": "tools/ci/testing.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:tools/ci/file_shards.py"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/ci/tool_releases.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/stable-dependencies.yml"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/ci/trusted_cache.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/ci/viz_budget.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/container/Dockerfile", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/container/Dockerfile.dockerignore", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/container/prepare.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/ci.yml"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
+    {"path": "tools/container/prepare.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/ci.yml"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}, {"kind": "runtime-input", "to": "file:tools/ci/resolve-toolchain.sh"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/container/smoke.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/fetch-fonts.sh", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/filters/epub-math.lua", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/filters/tr-book.lua", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/filters/tr-env.lua", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/filters/typst-compat.lua", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
+    {"path": "tools/filters/typst-compat.lua", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
     {"path": "tools/install-tectonic.sh", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/migrations/README.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/migrations/v0.2.0.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
@@ -434,26 +439,26 @@
     {"path": "tools/node/viz-testkit.mjs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/node/viz-thumbs.mjs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/node/viz-validate.mjs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tbook/__init__.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tbook/__main__.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
+    {"path": "tools/tbook/__init__.py", "owner": "book-tools", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
+    {"path": "tools/tbook/__main__.py", "owner": "book-tools", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/tbook/academic.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/artifacts.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/build.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/buildcache.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/check.py", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/cli.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tbook/config.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
+    {"path": "tools/tbook/config.py", "owner": "book-tools", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
     {"path": "tools/tbook/cover.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/derived.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tbook/doctor.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
+    {"path": "tools/tbook/doctor.py", "owner": "book-tools", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/tbook/evidence.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/figkit.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/figure.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/film.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/film_inputs.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tbook/github.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
-    {"path": "tools/tbook/html.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
-    {"path": "tools/tbook/lean.py", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
+    {"path": "tools/tbook/github.py", "owner": "book-tools", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
+    {"path": "tools/tbook/html.py", "owner": "book-tools", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
+    {"path": "tools/tbook/lean.py", "owner": "book-tools", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/tbook/leanverify.py", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/ledger.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/mathrender.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
@@ -461,20 +466,20 @@
     {"path": "tools/tbook/model.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/newbook.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/page_lines.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tbook/pandoc.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
+    {"path": "tools/tbook/pandoc.py", "owner": "book-tools", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
     {"path": "tools/tbook/paths.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/pin.py", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tbook/publication_boundary.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:tools/tbook/site.py"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
+    {"path": "tools/tbook/publication_boundary.py", "owner": "book-tools", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:tools/tbook/site.py"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
     {"path": "tools/tbook/releases.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/render.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tbook/requests.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
+    {"path": "tools/tbook/requests.py", "owner": "book-tools", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/tbook/serve.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tbook/site.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
+    {"path": "tools/tbook/site.py", "owner": "book-tools", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
     {"path": "tools/tbook/site_pages.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:tools/ci/plan.py"}, {"kind": "runtime-input", "to": "file:tools/tbook/site.py"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tbook/slides.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
+    {"path": "tools/tbook/slides.py", "owner": "book-tools", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
     {"path": "tools/tbook/stats.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/summary.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tbook/template.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/release.yml"}, {"kind": "runtime-input", "to": "file:tools/ci/harness_release.py"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:copier-install"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/copier_install.rs", "operation": "verify.copier-source"}]}},
+    {"path": "tools/tbook/template.py", "owner": "book-tools", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/release.yml"}, {"kind": "runtime-input", "to": "file:tools/ci/harness_release.py"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:copier-install"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/copier_install.rs", "operation": "verify.copier-source"}]}},
     {"path": "tools/tbook/theme.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/typst_worker.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tbook/viz.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
@@ -484,33 +489,35 @@
     {"path": "tools/tests/figure-shots.mjs", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/film_solid_harness.mjs", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/kit_harness.mjs", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tests/markup_boundaries.mjs", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
-    {"path": "tools/tests/markup_boundaries.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
+    {"path": "tools/tests/markup_boundaries.mjs", "owner": "tbook", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
+    {"path": "tools/tests/markup_boundaries.py", "owner": "tbook", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
     {"path": "tools/tests/solid_harness.mjs", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_academic.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_blocks.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_buildcache.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
+    {"path": "tools/tests/test_ci_book_exports.py", "owner": "tbook", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/tests/test_ci_cache_store.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tests/test_ci_performance.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
+    {"path": "tools/tests/test_ci_performance.py", "owner": "tbook", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/tests/test_ci_stills.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_ci_testing.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tests/test_ci_transport.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
+    {"path": "tools/tests/test_ci_transport.py", "owner": "tbook", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/tests/test_ci_viz_budget.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_ci_viz_slow.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_container.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tests/test_core.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
+    {"path": "tools/tests/test_core.py", "owner": "tbook", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
     {"path": "tools/tests/test_cover_cache.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_export_layout.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_figkit_marks.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_figkit_shapes.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_figure.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_figure_shots.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
+    {"path": "tools/tests/test_file_shards.py", "owner": "tbook", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/tests/test_film.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_film_solid.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_followups_core.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_followups_pandoc.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tests/test_github.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
-    {"path": "tools/tests/test_harness.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
+    {"path": "tools/tests/test_github.py", "owner": "tbook", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
+    {"path": "tools/tests/test_harness.py", "owner": "tbook", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/tests/test_heading_checks.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_hide.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_html.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
@@ -522,23 +529,23 @@
     {"path": "tools/tests/test_numbering.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_page_lines.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_pages_schedule.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tests/test_pandoc.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
+    {"path": "tools/tests/test_pandoc.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
     {"path": "tools/tests/test_pdf_layout.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_pdf_math.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_pin_sources.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_pr_conventions.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_releases.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_serve.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tests/test_site.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
+    {"path": "tools/tests/test_site.py", "owner": "tbook", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
     {"path": "tools/tests/test_site_post_build.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_slides.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_source_only.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tests/test_stable_dependencies.py", "owner": "maintenance", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:copier-install"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/copier_install.rs", "operation": "verify.copier-source"}]}},
+    {"path": "tools/tests/test_stable_dependencies.py", "owner": "tbook", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:copier-install"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/copier_install.rs", "operation": "verify.copier-source"}]}},
     {"path": "tools/tests/test_stats.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_still_cache.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tests/test_template.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
+    {"path": "tools/tests/test_template.py", "owner": "tbook", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
     {"path": "tools/tests/test_template_layers.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
-    {"path": "tools/tests/test_verification.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
+    {"path": "tools/tests/test_verification.py", "owner": "tbook", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "specification", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": "tools/tests/test_viz.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_viz_kit.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": "tools/tests/test_viz_runtime.py", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
@@ -552,6 +559,98 @@
     {"path": "trureturing.lock.json", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}}
   ],
   "project_edges": [
+    {"from": "script:mathesis-site", "kind": "test-execution", "to": "test:site-media"},
+    {"from": "script:mathesis-paper-policy", "kind": "test-execution", "to": "test:paper-policy-tests"},
+    {
+      "from": "environment:PATH",
+      "kind": "test-execution",
+      "to": "test:copier-install"
+    },
+    {
+      "from": "environment:PATH",
+      "kind": "test-execution",
+      "to": "test:filemap-inventory"
+    },
+    {
+      "from": "environment:PATH",
+      "kind": "test-execution",
+      "to": "test:harness-projections"
+    },
+    {
+      "from": "environment:TBOOK_PYTHON",
+      "kind": "test-execution",
+      "to": "test:filemap-inventory"
+    },
+    {
+      "from": "environment:TBOOK_PYTHON",
+      "kind": "test-execution",
+      "to": "test:harness-projections"
+    },
+    {
+      "from": "environment:TBOOK_REPLAY_PYTHON_SHA256",
+      "kind": "test-execution",
+      "to": "test:copier-install"
+    },
+    {
+      "from": "environment:TBOOK_REPLAY_PYTHON_SHA256",
+      "kind": "test-execution",
+      "to": "test:filemap-inventory"
+    },
+    {
+      "from": "environment:TBOOK_REPLAY_PYTHON_SHA256",
+      "kind": "test-execution",
+      "to": "test:harness-projections"
+    },
+    {
+      "from": "project:book-tools",
+      "kind": "test-execution",
+      "to": "test:tbook"
+    },
+    {
+      "from": "project:book-tools",
+      "kind": "test-execution",
+      "to": "test:template-manifest"
+    },
+    {
+      "from": "project:book-tools",
+      "kind": "test-execution",
+      "to": "test:filemap-inventory"
+    },
+    {
+      "from": "project:book-tools",
+      "kind": "test-execution",
+      "to": "test:harness-projections"
+    },
+    {
+      "from": "project:book-tools",
+      "kind": "test-execution",
+      "to": "test:copier-install"
+    },
+    {
+      "from": "tool:mise",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "input:installed-mise",
+      "kind": "runtime-input",
+      "to": "script:setup"
+    },
+    {
+      "from": "tool:book-check",
+      "kind": "test-execution",
+      "to": "test:tbook"
+    },
+    {
+      "from": "tool:book-check",
+      "kind": "test-execution",
+      "to": "test:template-manifest"
+    },
+    {
+      "from": "script:setup",
+      "kind": "test-execution",
+      "to": "test:setup-proof"
+    },
     {
       "from": "environment:TMPDIR",
       "kind": "runtime-input",
@@ -604,6 +703,11 @@
     },
     {
       "from": "environment:CHRONO_WORKFLOW_REVISION",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.local"
+    },
+    {
+      "from": "environment:GITHUB_WORKFLOW_REF",
       "kind": "runtime-input",
       "to": "operation:prepare.check.local"
     },
@@ -1013,6 +1117,11 @@
       "to": "operation:prepare.check.ci"
     },
     {
+      "from": "environment:GITHUB_WORKFLOW_REF",
+      "kind": "runtime-input",
+      "to": "operation:prepare.check.ci"
+    },
+    {
       "from": "environment:GITHUB_REPOSITORY",
       "kind": "runtime-input",
       "to": "operation:prepare.check.ci"
@@ -1048,16 +1157,6 @@
       "to": "operation:prepare.check.ci"
     },
     {
-      "from": "input:installed-mise",
-      "kind": "test-execution",
-      "to": "test:tbook"
-    },
-    {
-      "from": "input:installed-mise",
-      "kind": "test-execution",
-      "to": "test:template-manifest"
-    },
-    {
       "from": "tool:verus",
       "kind": "test-execution",
       "to": "test:setup-proof"
@@ -1258,11 +1357,6 @@
       "to": "test:tbook"
     },
     {
-      "from": "tool:mise",
-      "kind": "test-execution",
-      "to": "test:tbook"
-    },
-    {
       "from": "tool:python3",
       "kind": "test-execution",
       "to": "test:tbook"
@@ -1279,11 +1373,6 @@
     },
     {
       "from": "tool:git",
-      "kind": "test-execution",
-      "to": "test:template-manifest"
-    },
-    {
-      "from": "tool:mise",
       "kind": "test-execution",
       "to": "test:template-manifest"
     },
@@ -1337,37 +1426,22 @@
     "schema": "chrono-filemap-configuration-edges/v1",
     "configurations": [
       {
-        "config": ".chrono-harness/config.json",
-        "edges": [
-          {
-            "from": "file:template.toml",
-            "kind": "runtime-input",
-            "to": "file:tools/tbook/site.py"
-          }
-        ]
-      },
-      {
         "config": ".chrono-harness/config-linux-x86_64.json",
         "edges": [
           {
-            "from": "input:ubuntu-native-proof-runtime",
+            "from": "input:proof-python-runtime",
             "kind": "test-execution",
             "to": "test:copier-install"
           },
           {
-            "from": "input:ubuntu-native-proof-runtime",
+            "from": "input:proof-python-runtime",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:ubuntu-native-proof-runtime",
+            "from": "input:proof-python-runtime",
             "kind": "test-execution",
             "to": "test:harness-projections"
-          },
-          {
-            "from": "input:ubuntu-native-proof-runtime",
-            "kind": "test-execution",
-            "to": "test:setup-proof"
           },
           {
             "from": "input:installed-verus",
@@ -2620,6 +2694,26 @@
         "config": ".chrono-harness/config-macos-aarch64.json",
         "edges": [
           {
+            "from": "environment:PW_CHROMIUM_PATH",
+            "kind": "test-execution",
+            "to": "test:tbook"
+          },
+          {
+            "from": "input:proof-python-runtime",
+            "kind": "test-execution",
+            "to": "test:copier-install"
+          },
+          {
+            "from": "input:proof-python-runtime",
+            "kind": "test-execution",
+            "to": "test:filemap-inventory"
+          },
+          {
+            "from": "input:proof-python-runtime",
+            "kind": "test-execution",
+            "to": "test:harness-projections"
+          },
+          {
             "from": "file:template.toml",
             "kind": "runtime-input",
             "to": "file:tools/tbook/site.py"
@@ -2935,16 +3029,6 @@
             "to": "test:tbook"
           },
           {
-            "from": "environment:PANDOC",
-            "kind": "test-execution",
-            "to": "test:template-manifest"
-          },
-          {
-            "from": "environment:PLAYWRIGHT_BROWSERS_PATH",
-            "kind": "test-execution",
-            "to": "test:template-manifest"
-          },
-          {
             "from": "environment:TBOOK_PYTHON",
             "kind": "test-execution",
             "to": "test:template-manifest"
@@ -2955,24 +3039,9 @@
             "to": "test:template-manifest"
           },
           {
-            "from": "tool:node",
-            "kind": "test-execution",
-            "to": "test:template-manifest"
-          },
-          {
             "from": "input:copier-replay-wheels",
             "kind": "test-execution",
             "to": "test:copier-install"
-          },
-          {
-            "from": "tool:mise",
-            "kind": "test-execution",
-            "to": "test:setup-proof"
-          },
-          {
-            "from": "input:installed-mise",
-            "kind": "test-execution",
-            "to": "test:setup-proof"
           },
           {
             "from": "input:proof-sh",

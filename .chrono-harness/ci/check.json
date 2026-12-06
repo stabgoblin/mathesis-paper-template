@@ -49,9 +49,7 @@
       "build/",
       "node_modules/",
       "theme/film/__pycache__/",
-      "theme/generated/tokens.css",
-      "theme/generated/tokens.mjs",
-      "theme/generated/tokens.typ",
+      "theme/generated/",
       "theme/slides/styles/backdrop.jpg",
       "theme/slides/styles/backdrop.json",
       "tools/ci/__pycache__/",
@@ -79,28 +77,18 @@
       "book": {
         "tests": [
           "test:tbook",
-          "test:template-manifest",
-          "test:filemap-inventory"
+          "test:template-manifest"
         ],
         "report_path": ".chrono-harness/state/book/check.json"
       },
-      "reading-address": {
-        "tests": [
-          "test:site-media"
-        ],
-        "report_path": ".chrono-harness/state/reading-address/check.json"
-      },
       "publication": {
         "tests": [
-          "test:harness-projections"
-        ],
-        "report_path": ".chrono-harness/state/publication/check.json"
-      },
-      "paper-policy": {
-        "tests": [
+          "test:harness-projections",
+          "test:filemap-inventory",
+          "test:site-media",
           "test:paper-policy-tests"
         ],
-        "report_path": ".chrono-harness/state/paper-policy/check.json"
+        "report_path": ".chrono-harness/state/publication/check.json"
       }
     },
     "shared_operations": {}

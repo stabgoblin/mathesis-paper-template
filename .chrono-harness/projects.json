@@ -109,10 +109,8 @@
       "actions": {
         "execute": {
           "operation": "test.tbook",
-          "tool": "mise",
+          "tool": "book-check",
           "argv": [
-            "run",
-            "harness-check",
             "--base",
             "{base}",
             "--head",
@@ -123,10 +121,8 @@
         },
         "manifest": {
           "operation": "inspect.installed-templates",
-          "tool": "mise",
+          "tool": "book-check",
           "argv": [
-            "run",
-            "harness-check",
             "--base",
             "{base}",
             "--head",
