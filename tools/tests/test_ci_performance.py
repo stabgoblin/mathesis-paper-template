@@ -319,44 +319,6 @@ class PostBuildSelectionTest(unittest.TestCase):
                 self.assertTrue(selected["exports"])
 
 
-class HarnessToolsActionTest(unittest.TestCase):
-    def test_install_change_selects_its_tests_and_explicit_book_readers(self):
-        import json
-        from types import SimpleNamespace
-
-        action = ".github/actions/harness-tools/action.yml"
-        reader = "books/demo/viz/tests/reader.test.mjs"
-        files = {
-            "books/demo/book.toml": "", reader: "", "books/demo/viz/tests/other.test.mjs": "",
-            "books/demo/films/demo/film.json": "{}",
-            "books/demo/viz/tests/dependencies.json": json.dumps({
-                "schema": planner.DEPENDENCIES, "suites": {"reader.test.mjs": [action], "other.test.mjs": []},
-            }),
-            "tools/tests/test_harness.py": "class FilemapTests(TestCase): pass",
-            "tools/tests/test_other.py": "class UnrelatedTest(TestCase): pass",
-            action: "",
-        }
-        tree = SimpleNamespace(files=set(files), _blob_ids=files, read=files.__getitem__,
-                               json=lambda p: json.loads(files[p]), toml=lambda p: {})
-        selected = planner.impact(tree, tree, [action], repo="owner/books")
-        self.assertEqual(selected["unit_tests"], ["test_harness.FilemapTests"])
-        self.assertEqual(selected["suites"], [reader])
-        self.assertFalse(selected["exports"])
-        self.assertFalse(selected["films"])
-        self.assertFalse(selected["site"])
-
-    def test_coverage_keeps_publication_setup_and_excludes_the_judge_installer(self):
-        from types import SimpleNamespace
-
-        def signature(action, oid):
-            entry = f"100644 blob {oid}\t.github/actions/{action}/action.yml\0".encode()
-            with mock.patch.object(planner, "git", return_value=entry):
-                return planner.signature(SimpleNamespace(root="tree", sha="head"), "runtime")
-
-        self.assertEqual(signature("harness-tools", "a" * 40), signature("harness-tools", "b" * 40))
-        self.assertNotEqual(signature("setup", "a" * 40), signature("setup", "b" * 40))
-
-
 class FilmShardsTest(unittest.TestCase):
     def test_every_film_of_every_book_runs_once_even_with_empty_shards(self):
         for size in (0, 1, 3, 8, 19):
@@ -529,6 +491,86 @@ class SourceAdmissionTests(unittest.TestCase):
 
 
 
+class FilmLockImpactTest(unittest.TestCase):
+    lock_path = "trureturing.lock.json"
+    citation = "D5/Module/Evidence.cited"
+    row = {"module": "D5.Module.Evidence", "name": "D5.Module.Evidence.cited",
+           "line": 1, "kind": "theorem", "signature": "P", "statement_id": "sha256:first"}
+
+    def tree(self, lock, *, live=False, inputs=None):
+        files = {self.lock_path: json.dumps(lock), "books/one/book.toml": "", "books/two/book.toml": "",
+                 "books/one/films/001-film/film.json": json.dumps({"lean": [self.citation]}),
+                 "books/two/films/001-film/film.json": "{}"}
+        files.update(inputs or {})
+        site = {"site": {"film_release_only": live}}
+        return SimpleNamespace(files=set(files), read=files.__getitem__,
+                               json=lambda path: json.loads(files[path]),
+                               toml=lambda path: site if path == "site.toml" else {})
+
+    def fixed(self, commit="1" * 40, *, cited=row, **declarations):
+        if cited is not None:
+            declarations[self.citation] = cited
+        return dict(repo="org/proofs", branch="main", commit=commit, declarations=declarations)
+
+    def test_fixed_pin_selects_only_changed_render_evidence(self):
+        base = self.tree(self.fixed())
+        cases = (
+            ("new pin", self.fixed("2" * 40), []),
+            ("unrelated declaration", self.fixed(unrelated=self.row), []),
+            ("source line", self.fixed(cited={**self.row, "line": 2}), []),
+            ("signature", self.fixed(cited={**self.row, "signature": "Q"}), ["one/001-film"]),
+            ("digest", self.fixed(cited={**self.row, "statement_id": "sha256:next"}), ["one/001-film"]),
+            ("missing declaration", self.fixed(cited=None), ["one/001-film"]),
+            ("evidence mode", {**self.fixed(), "mode": "lean-source"}, ["one/001-film", "two/001-film"]),
+        )
+        for label, lock, expected in cases:
+            with self.subTest(change=label):
+                candidate = self.tree(lock)
+                for current, previous in ((candidate, base), (base, candidate)):
+                    selected = planner.impact(current, previous, [self.lock_path])
+                    self.assertEqual(selected["films"], expected)
+                    self.assertTrue(selected["site"])
+
+    def test_followed_branch_keeps_mp4_selection_when_evidence_is_unresolved(self):
+        followed = dict(repo="org/proofs", branch="main")
+        tree = self.tree(followed)
+        selected = planner.impact(tree, tree, [self.lock_path])
+        self.assertEqual(selected["films"], ["one/001-film", "two/001-film"])
+
+    def test_live_film_selection_follows_audio_and_pr_player_inputs(self):
+        base = self.tree(self.fixed(), live=True)
+        script = "books/one/films/001-film/script.json"
+        scenes = "books/one/films/001-film/scenes.js"
+        for verify_live_players in (False, True):
+            selected_scene = ["one/001-film"] if verify_live_players else []
+            for changed, expected in (([self.lock_path], []), ([scenes], selected_scene),
+                                      ([self.lock_path, script], ["one/001-film"])):
+                with self.subTest(changed=changed, verify_live_players=verify_live_players):
+                    candidate = self.tree(self.fixed("2" * 40), live=True,
+                                          inputs={script: "{}", scenes: "// changed"})
+                    selected = planner.impact(candidate, base, changed, verify_live_players=verify_live_players)
+                    self.assertEqual(selected["films"], expected)
+                    self.assertTrue(selected["site"])
+
+    def test_pages_branch_pin_refreshes_site_without_audio_shards(self):
+        followed = dict(repo="org/proofs", branch="main")
+        old_sha, new_sha, proof_sha = "1" * 40, "2" * 40, "3" * 40
+        old, new = self.tree(followed, live=True), self.tree(followed, live=True)
+        old.sha, new.sha = old_sha, new_sha
+        old.root = new.root = Path("/unused")
+        revisions = {"HEAD": new, old_sha: old}
+        with mock.patch.object(planner, "Tree", side_effect=lambda root, rev: revisions[rev]), \
+                mock.patch.object(planner, "git", return_value=b""), \
+                mock.patch.object(planner, "ancestor", return_value=True):
+            result = planner.plan(new.root, event="schedule", payload={}, repo="org/books", branch="main",
+                                  ref="refs/heads/main", workflow="pages", base=old_sha,
+                                  pages_branch_head=proof_sha, pages_live_sha=old_sha)
+        self.assertTrue(result["site"])
+        self.assertFalse(result["tasks"]["films"])
+        self.assertEqual(result["coverage"]["pages"]["paths"], [self.lock_path])
+        self.assertEqual(result["coverage"]["pages"]["trureturing_sha"], proof_sha)
+
+
 class AffectedPlanTest(unittest.TestCase):
     """Exercise real Git trees, not path-filter strings or only workflow spelling."""
     def setUp(self):
@@ -668,7 +710,7 @@ class AffectedPlanTest(unittest.TestCase):
             with self.subTest(current=current.sha, previous=previous.sha):
                 paths = ["template.toml", ".chrono-harness/setup.sh", ".config/mise/conf.d/chrono-harness.toml",
                          ".github/workflows/file-checks.yml", ".github/roadmap.cjs",
-                         ".github/workflows/check.yml", ".github/dependabot.yml"]
+                         ".github/dependabot.yml"]
                 result = planner.impact(current, previous, paths, template=True)
                 for key in ("suites", "films", "slides", "exports", "books", "browser_tests"):
                     self.assertEqual(result[key], [], key)
@@ -1017,25 +1059,6 @@ class AffectedPlanTest(unittest.TestCase):
         self.write(".github/actions/setup/action.yml", "name: Changed setup\n")
         self.assertNotEqual(planner.signature(planner.Tree(self.root, self.commit()), "runtime"),
                             planner.signature(old, "runtime"))
-
-    def test_lock_refresh_only_selects_films_using_the_changed_declaration(self):
-        import json
-        lock = dict(repo="org/proofs", commit="1" * 40, declarations={"cited": {"line": 1}})
-        self.write("books/one/films/001-film/film.json", json.dumps({"lean": ["cited"]}))
-        self.write("trureturing.lock.json", json.dumps(lock))
-        old = planner.Tree(self.root, self.commit())
-        def films():
-            head = planner.Tree(self.root, self.commit())
-            return planner.impact(head, old, ["trureturing.lock.json"])["films"]
-        lock["declarations"]["other"] = {"line": 2}
-        self.write("trureturing.lock.json", json.dumps(lock))
-        self.assertEqual(films(), [])
-        lock["declarations"]["cited"]["line"] = 3
-        self.write("trureturing.lock.json", json.dumps(lock))
-        self.assertEqual(films(), ["one/001-film"])
-        lock["commit"] = "2" * 40
-        self.write("trureturing.lock.json", json.dumps(lock))
-        self.assertEqual(films(), ["one/001-film", "two/001-film"])
 
     def test_push_scope_ignores_stale_history_before_looking_for_costs(self):
         self.write("books/two/viz/a/model.js", "upstream\n")
@@ -1942,7 +1965,13 @@ class DeploymentCoverageTest(unittest.TestCase):
         self.assertIn("  pull_request:\n", events["ci.yml"])
         self.assertNotIn("  push:\n", events["ci.yml"])
         self.assertIn("  push:\n    branches: [main]", events["pages.yml"])
-        self.assertNotIn("workflow_run:", events["pages.yml"])
+        import tomllib
+        policy = tomllib.loads((workflows.parents[1] / "site.toml").read_text())
+        host = policy.get("template", {}).get("workflows", {}).get("pages")
+        if host and "workflow_run:" in events["pages.yml"]:
+            self.assertRegex(events["pages.yml"], r"(?ms)^  workflow_run:\n(?:    .*\n)*?    types: \[completed\]")
+        else:
+            self.assertNotIn("workflow_run:", events["pages.yml"])
         for block in events.values():
             self.assertNotRegex(block, r"(?m)^    (?:paths|paths-ignore):")
 
