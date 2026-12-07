@@ -34,7 +34,6 @@ DEFAULT_TOOL_BROWSER_SHARDS = 8
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 JOBS = ("validate", "browser", "stills", "build", "viz", "viz-slow", "media", "films")
 BUILD_CACHE_ACTION = ".github/actions/build-cache/"
-HARNESS_TOOLS_ACTION = ".github/actions/harness-tools/action.yml"
 SHARED_WORKFLOW_TESTS = {
     "test_template.WorkflowTests",
     "test_verification.BuildCacheWorkflowTests",
@@ -43,7 +42,6 @@ SHARED_WORKFLOW_TESTS = {
 CACHE_WORKFLOW_TESTS = SHARED_WORKFLOW_TESTS | {"test_ci_cache_store.CacheTransferWorkflowTest"}
 SCOPED_WORKFLOW_TESTS = {
     BUILD_CACHE_ACTION: CACHE_WORKFLOW_TESTS,
-    HARNESS_TOOLS_ACTION: {"test_harness.FilemapTests"},
     ".chrono-harness/config-macos-aarch64.json": {"test_harness.XcodeRegistrationTests"},
     ".github/workflows/lean-verify.yml": SHARED_WORKFLOW_TESTS,
     ".github/workflows/release.yml": CACHE_WORKFLOW_TESTS | {"test_hide.ReleasePlanTests"},
@@ -342,17 +340,20 @@ def scope_contains(path, source):
     return path == source.rstrip("/") or (source.endswith("/") and path.startswith(source))
 
 
-def film_reads(tree, slug, film, meta):
-    """Project the supported video constructor, retaining provenance and exclusions.
+def film_reads(tree, slug, film, meta, *, verify_live_players):
+    """Project the film shard's constructor, retaining provenance and exclusions.
 
     Classic scripts are inlined in out/index.html. Their module URLs would have
     a different base; do not treat source-relative imports as complete film reads.
     Arbitrary custom I/O is outside this constructor's completeness premise.
     """
     where = f"books/{slug}/films/{film.split('/')[1]}"
+    live = tree.toml("site.toml").get("site", {}).get("film_release_only", False)
+    if live and not verify_live_players:
+        return (), set(film_inputs.audio_files(where)), False
     scopes = (*film_inputs.video_files(where), *film_inputs.extra_files(meta["scripts"], meta["solid"]))
     sources = set(film_inputs.engine_sources(slug))
-    if tree.toml("site.toml").get("site", {}).get("film_release_only"):
+    if live:
         sources.add("theme/film/site/player.html")
     scripts = [*meta["scripts"], where + "/scenes.js"]
     closure = imports(tree, *scripts)
@@ -362,7 +363,7 @@ def film_reads(tree, slug, film, meta):
 
 
 def film_lock_inputs(tree, film):
-    """Only the pin and this film's resolved declarations enter its engine data."""
+    """Return the fixed lock's projection for this film's render data, if available."""
     if tree is None or "trureturing.lock.json" not in tree.files:
         return None
     if not hasattr(tree, "_film_lock"):
@@ -374,14 +375,21 @@ def film_lock_inputs(tree, film):
             not lock.get("repo") or not lock.get("commit")):
         return None
     gids = tree.json(path).get("lean") or []
-    return lock["repo"], lock["commit"], {gid: lock["declarations"].get(gid) for gid in gids}
+    declarations = lock["declarations"]
+    evidence = {}
+    for gid in gids:
+        declaration = declarations.get(gid)
+        if declaration is not None and not isinstance(declaration, dict):
+            return None
+        evidence[gid] = film_inputs.render_declaration(declaration) if declaration is not None else None
+    return lock.get("mode", "frozen-state"), evidence
 
 
 def _harness_maintenance(path):
     return path.startswith(".chrono-harness/") or path in {
         ".config/mise/config.books.toml", ".config/mise/conf.d/.gitignore", ".config/mise/conf.d/books.toml", ".config/mise/conf.d/chrono-harness.toml",
         ".config/mise/conf.d/selected-chrono-harness.toml", ".config/mise/conf.d/template-bootstrap.toml",
-        ".github/dependabot.yml", ".github/roadmap.cjs", ".github/workflows/check.yml",
+        ".github/dependabot.yml", ".github/roadmap.cjs",
         ".github/workflows/file-checks.yml", ".github/workflows/native-file-checks.yml",
         ".github/workflows/dependabot-auto-merge.yml", ".github/workflows/issue-roadmap.yml",
         ".github/workflows/stable-dependencies.yml",
@@ -697,8 +705,10 @@ def source_layer_manifests(current, previous, paths, repo, *, full):
     return selected
 
 
-def impact(current, previous, paths, *, full=False, template=False, repo=None):
-    tool_browser_shards(current.toml("site.toml"))
+def impact(current, previous, paths, *, full=False, template=False, repo=None, verify_live_players=False):
+    site_config = current.toml("site.toml")
+    tool_browser_shards(site_config)
+    live_films = site_config.get("site", {}).get("film_release_only", False)
     check_source_admission(current, None if full else paths)
     template = template or (repo or "").lower() == template_metadata.DEFAULT_REPO
     now, old = inventory(current), inventory(previous) if previous else {}
@@ -789,7 +799,8 @@ def impact(current, previous, paths, *, full=False, template=False, repo=None):
         if tree is not None and paths:
             readers.append((tree, books,
                 {s: suite_inputs(tree, slug, b, s) for slug, b in books.items() for s in b["suites"]},
-                {f: film_reads(tree, slug, f, m) for slug, b in books.items() for f, m in b["films"].items()}))
+                {f: film_reads(tree, slug, f, m, verify_live_players=verify_live_players)
+                 for slug, b in books.items() for f, m in b["films"].items()}))
     uncertain_films = set()
     for film in all_films:
         summaries = [video_reads.get(film) for _, _, _, video_reads in readers]
@@ -829,7 +840,7 @@ def impact(current, previous, paths, *, full=False, template=False, repo=None):
                 inputs = film_lock_inputs(current, film)
                 if inputs is not None and inputs == film_lock_inputs(previous, film):
                     matched_films.remove(film)
-        if p == "theme/tokens.json":
+        if p == "theme/tokens.json" and (not live_films or verify_live_players):
             # The video constructor reads tokens.mjs generated from this source.
             matched_films.update(all_films)
         suites.update(matched_suites)
@@ -980,7 +991,7 @@ def impact(current, previous, paths, *, full=False, template=False, repo=None):
                         suites.add(suite)
             elif local.startswith("films/"):
                 film = f"{slug}/{parts[3]}" if len(parts) > 3 else ""
-                if film in all_films:
+                if not live_films and film in all_films:
                     films.add(film)
             elif local.startswith("slides/"):
                 deck = f"{slug}/{parts[3]}" if len(parts) > 3 else ""
@@ -1166,7 +1177,7 @@ def signature(tree, runtime):
         if not entry:
             continue
         name = entry.split(b"\t", 1)[1].decode()
-        if name == HARNESS_TOOLS_ACTION or name.startswith(BUILD_CACHE_ACTION):
+        if name.startswith(BUILD_CACHE_ACTION):
             continue
         if name.startswith(".github/actions/") or name in (
                 "package-lock.json", "requirements.txt", "theme/film/requirements.txt"):
@@ -1382,7 +1393,8 @@ def plan(root, *, event, payload, repo, branch, ref, workflow="ci", own=True, sl
             reasons.append(f"{profile}: Git diff from {previous.sha}; no inherited coverage")
         if profile == "pages" and pages_branch_head:
             paths = sorted(set(paths) | {"trureturing.lock.json"})
-        selected = impact(current, previous, paths, full=mode == "full", repo=repo)
+        selected = impact(current, previous, paths, full=mode == "full", repo=repo,
+                          verify_live_players=workflow == "ci" and event == "pull_request")
         if profile == "normal":
             stills = image_shards(current, selected["exports"], previous=previous, paths=paths, full=mode == "full")
         if profile == "pages" and (event == "push" or pages_branch_head or not (record or deployed_sha)
@@ -1494,7 +1506,14 @@ def main():
     if args.verify:
         results = json.loads(args.needs_file.read_text(encoding="utf-8"))
         # Use the plan from this exact needs fanout; do not maintain a second copy.
-        result = json.loads(results["plan"]["outputs"]["plan"])
+        plan_job = results.get("plan", {})
+        status = plan_job.get("result", "missing")
+        if status != "success":
+            sys.exit(f"plan: expected success, got {status}")
+        output = plan_job.get("outputs", {}).get("plan")
+        if not output:
+            sys.exit("plan: successful job returned no plan output")
+        result = json.loads(output)
         verify_results(result, results, pages=args.workflow == "pages", pages_enabled=os.environ.get("PAGES_ENABLED") == "true")
         reports = viz_budget.read_shard_reports(result, Path("viz-reports"))
         check_attempt = os.environ.get("GITHUB_RUN_ATTEMPT")

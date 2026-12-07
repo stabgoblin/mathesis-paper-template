@@ -10,6 +10,14 @@ import sys
 import tomllib
 from urllib.parse import quote, urlencode
 
+TOOLS = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOLS))
+from tbook.mdscan import Div, parse_blocks
+from tbook.model import FORMAL
+
+
+FROZEN_LOCK = "trureturing.lock.json"
+
 
 def gh_json(endpoint):
     return json.loads(subprocess.check_output(["gh", "api", endpoint]))
@@ -42,6 +50,100 @@ def verify_run(repo, branch, sha, workflow, job, step):
     return run["html_url"] + f"/attempts/{run['run_attempt']}"
 
 
+def _records_covered(changed, matching):
+    return 0 < changed and matching == changed
+
+
+def covers_frozen_declaration_changes(landed, deployed):
+    def lock_at(sha):
+        return json.loads(subprocess.check_output(["git", "show", f"{sha}:{FROZEN_LOCK}"]))
+
+    before, merged, live = (lock_at(sha) for sha in (landed + "^1", landed, deployed))
+    fields = {"schema", "repo", "branch", "commit", "pinned_at", "declarations"}
+    for lock in (before, merged, live):
+        if not isinstance(lock, dict) or set(lock) - fields:
+            return False
+        if lock.get("schema") != "trureturing-books.lock.v1" or not isinstance(lock.get("declarations"), dict):
+            return False
+        if not isinstance(lock.get("commit"), str) or not re.fullmatch(r"[0-9a-f]{40}", lock["commit"]):
+            return False
+
+    repo = merged.get("repo")
+    branch = merged.get("branch")
+    if not isinstance(repo, str) or not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", repo):
+        return False
+    if not isinstance(branch, str) or not branch:
+        return False
+    if any(lock.get("repo") != repo or lock.get("branch") != branch for lock in (before, live)):
+        return False
+    if before["commit"] != merged["commit"]:
+        return False
+
+    previous, accepted, published = (lock["declarations"] for lock in (before, merged, live))
+    absent = object()
+    changed = {gid for gid in previous.keys() | accepted.keys()
+               if previous.get(gid, absent) != accepted.get(gid, absent)}
+    matching = sum(published.get(gid, absent) == accepted.get(gid, absent) for gid in changed)
+    if not _records_covered(len(changed), matching):
+        return False
+
+    previous_pin, deployed_pin = merged["commit"], live["commit"]
+    return previous_pin == deployed_pin or gh_json(
+        f"repos/{repo}/compare/{previous_pin}...{deployed_pin}?per_page=1"
+    )["status"] == "ahead"
+
+
+def covers_lean_citations(before, landed, deployed):
+    """Recognize replacements of written-proof attribution by frozen Lean citations."""
+    def environments(text):
+        return [node for node in parse_blocks(text)
+                if isinstance(node, Div) and node.end and node.attrs.id
+                and any(kind in FORMAL for kind in node.classes)]
+
+    old_lines, accepted_lines, live_lines = (text.split("\n") for text in (before, landed, deployed))
+    if len(old_lines) != len(accepted_lines):
+        return False
+    changed = [line for line, (old, new) in enumerate(zip(old_lines, accepted_lines), start=1)
+               if old != new]
+    if not changed:
+        return False
+
+    old_at = {node.start: node for node in environments(before)}
+    accepted_at = {node.start: node for node in environments(landed)}
+    live = environments(deployed)
+    written = {"status", "proof", "doi", "repository", "source", "request"}
+    for line in changed:
+        old, accepted = old_at.get(line), accepted_at.get(line)
+        if old is None or accepted is None or old.end != accepted.end:
+            return False
+        if old.classes != accepted.classes or old.attrs.id != accepted.attrs.id:
+            return False
+        if old.attrs.get("status") != "written-proof" or old.attrs.get("lean"):
+            return False
+        if not accepted.attrs.get("lean") or written & accepted.attrs.kv.keys():
+            return False
+        if ({k: v for k, v in old.attrs.kv.items() if k not in written}
+                != {k: v for k, v in accepted.attrs.kv.items() if k != "lean"}):
+            return False
+        matches = [node for node in live if node.attrs.id == accepted.attrs.id]
+        if len(matches) != 1:
+            return False
+        actual = matches[0]
+        if live_lines[actual.start - 1:actual.end] != accepted_lines[line - 1:accepted.end]:
+            return False
+    return True
+
+
+def covers_chapter_citations(landed, deployed, path):
+    revisions = (landed + "^1", landed, deployed)
+    try:
+        texts = [subprocess.check_output(["git", "show", f"{rev}:{path}"]).decode("utf-8")
+                 for rev in revisions]
+    except (UnicodeDecodeError, subprocess.CalledProcessError):
+        return False
+    return covers_lean_citations(*texts)
+
+
 def verify_covering_tree(landed, deployed, *, release=False):
     if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", deployed):
         raise ValueError("--pages-sha requires the full commit SHA from the Pages run")
@@ -57,6 +159,14 @@ def verify_covering_tree(landed, deployed, *, release=False):
     if release:
         required.update({b"template.toml", b"template-manifest.json"})
     modified = required & changed_paths(landed, deployed)
+    if not release:
+        for path in sorted(modified):
+            name = path.decode(errors="surrogateescape")
+            if re.fullmatch(r"books/[^/]+/[^/]+/[^/]+\.md", name) and covers_chapter_citations(landed, deployed, name):
+                modified.remove(path)
+        lock = FROZEN_LOCK.encode()
+        if modified == {lock} and covers_frozen_declaration_changes(landed, deployed):
+            modified.remove(lock)
     if modified:
         names = ", ".join(name.decode(errors="backslashreplace") for name in sorted(modified))
         raise ValueError(f"deployed tree differs on files changed by the PR: {names}")
@@ -87,7 +197,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--pr", type=int)
-    group.add_argument("--landed", help="verify the template setup on a tagged commit before release")
+    group.add_argument("--landed", help="verify the landed file checks on a tagged commit before release")
     parser.add_argument("--release", help="also verify the release installed at the merged PR")
     parser.add_argument("--pages-sha", help="a deployed mainline descendant covering a queued Pages run")
     args = parser.parse_args()
@@ -96,14 +206,15 @@ def main():
     if args.landed:
         if args.release or args.pages_sha:
             parser.error("--release and --pages-sha require --pr")
-        print(verify_run(repo, branch, args.landed, "check.yml", "Push setup", "Verify the host selected by this checkout"))
+        print(verify_run(repo, branch, args.landed, "file-checks.yml", "check", "Require native result and assigned shard jobs"))
         return
     pr = gh_json(f"repos/{repo}/pulls/{args.pr}")
     if not pr["merged"] or pr["base"]["ref"] != branch or pr["base"]["repo"]["full_name"] != repo:
         raise ValueError(f"PR #{args.pr} has not landed on {repo}/{branch}")
     sha = pr["merge_commit_sha"]
     result = {"pr": pr["html_url"], "head": pr["head"]["sha"], "landed": sha}
-    result["setup"] = verify_run(repo, branch, sha, "check.yml", "Push setup", "Verify the host selected by this checkout")
+    if "check" in host["required_checks"]:
+        result["file_checks"] = verify_run(repo, branch, sha, "file-checks.yml", "check", "Require native result and assigned shard jobs")
     deployed = args.pages_sha or sha
     if deployed != sha:
         original = push_run(repo, branch, sha, "pages.yml")

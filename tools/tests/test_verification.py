@@ -840,9 +840,13 @@ def plant_cache(commit: str, branch: str = "dev") -> None:
     write(paths.CACHE / "trureturing" / commit / lean.ANCESTRY_FILE, json.dumps({f"{TRU}@{branch}": "planted"}))
 
 
-def gha_if(expr: str, *, event: str, ref: str, default_branch: str | None = "main",
-           context: dict[str, str] | None = None, cancelled: bool = False, **outputs: str) -> bool:
-    """Evaluate a workflow step's ``if:`` written with the subset of GitHub's expression syntax used by the
+def gha_if(expr: str, **inputs) -> bool:
+    return bool(gha_value(expr, **inputs))
+
+
+def gha_value(expr: str, *, event: str, ref: str, default_branch: str | None = "main",
+              context: dict | None = None, cancelled: bool = False, **outputs: str):
+    """Evaluate a workflow expression written with the subset of GitHub's expression syntax used by the
     cache steps and job conditions: ``==``, ``!=``, ``!``, ``&&``, ``||``, parentheses, ``format``, ``startsWith``,
     ``contains`` (of a string), ``true`` / ``false`` / ``null``, ``cancelled()``. ``context`` gives further names
     (``inputs.browsers``, ``steps.<id>.outputs.cache-hit``, ``github.workflow_ref``…; a name it does not give is
@@ -850,6 +854,7 @@ def gha_if(expr: str, *, event: str, ref: str, default_branch: str | None = "mai
     py = expr.strip().removeprefix("${{").removesuffix("}}")
     py = py.replace("cancelled()", repr(cancelled))
     py = re.sub(r"format\(('[^']*'),\s*([\w.]+)\)", r"\1.format(\2)", py)
+    py = re.sub(r"startsWith\(('\{0\}/'\.format\(github\.repository\)),\s*('[^']*')\)", r"\1.startswith(\2)", py)
     py = re.sub(r"startsWith\(([\w.]+),\s*('[^']*')\)", r"\1.startswith(\2)", py)
     py = re.sub(r"contains\(([\w.]+),\s*('[^']*')\)", r"(\2 in \1)", py)
     literals = {"true": "True", "false": "False", "null": "None"}
@@ -863,7 +868,7 @@ def gha_if(expr: str, *, event: str, ref: str, default_branch: str | None = "mai
     bare = re.sub(r"'[^']*'", "''", py).replace(".format(", "(").replace(".startswith(", "(")
     if re.search(r"[A-Za-z_]\w*\.\w", bare):
         raise AssertionError(f"unsupported expression: {expr!r} -> {py!r}")
-    return bool(eval(py, {"__builtins__": {}}))  # noqa: S307 - a test reading its own workflows
+    return eval(py, {"__builtins__": {}})  # noqa: S307 - a test reading its own workflows
 
 
 def trureturing_cache_steps(workflow: Path) -> list[str]:
@@ -1201,7 +1206,7 @@ class PullRequestCacheTests(unittest.TestCase):
                     self.assertRegex(step, r"(?m)^\s+cache:\s*npm\s*$", name)
         self.assertIn("lean-verify.yml", seen)
         self.assertGreater(caches, 0, "ci.yml's .cache/trureturing step was examined")
-        self.assertEqual(actions, {"setup", "build-cache", "resolve-lock", "harness-tools"})
+        self.assertEqual(actions, {"setup", "build-cache", "resolve-lock"})
         action_caches = 0
         for action in sorted(actions):
             for step in action_steps(action):
@@ -1710,7 +1715,34 @@ fc-cache() {
         """The workflow that saves the store and renders films for it runs one run at a time; a later run
         restores what the earlier one saved instead of rendering the same film again."""
         text = (self.WORKFLOWS / "pages.yml").read_text(encoding="utf-8")
-        self.assertRegex(text, r"(?m)^concurrency:\n  group: pages\n  cancel-in-progress: false$")
+        import tomllib
+        settings = tomllib.loads((self.WORKFLOWS.parents[1] / "site.toml").read_text())
+        host = settings.get("template", {}).get("workflows", {}).get("pages")
+        if host and "  workflow_run:" in text.split("\npermissions:", 1)[0]:
+            # Publishers share the serialization group. An ignored event cannot evict a pending publisher.
+            group = re.search(r"(?ms)^concurrency:\n  group: (.*?)\n  cancel-in-progress: false$", text)
+            self.assertIsNotNone(group)
+            expression = " ".join(group.group(1).removeprefix(">-").strip().split()).removeprefix("${{").removesuffix("}}").strip()
+            context = {"github.repository": host, "github.run_id": 17, "github.sha": "abc",
+                       "github.event.repository.fork": False, "github.event.repository.id": 18,
+                       "github.event.workflow_run.event": "push", "github.event.workflow_run.conclusion": "success",
+                       "github.event.workflow_run.head_branch": "main", "github.event.workflow_run.head_sha": "abc",
+                       "github.event.workflow_run.head_repository.id": 18}
+            for event, overrides, publishes in (
+                ("push", {}, True), ("push", {"github.repository": "consumer/topic"}, False),
+                ("workflow_run", {"github.repository": "consumer/topic"}, True),
+                ("workflow_run", {"github.repository": "consumer/topic", "github.event.workflow_run.head_sha": "old"}, False),
+                ("workflow_run", {"github.repository": "consumer/topic", "github.event.workflow_run.conclusion": "failure"}, False),
+            ):
+                with self.subTest(event=event, changes=overrides):
+                    args = {"event": event, "ref": "refs/heads/main", "context": context | overrides}
+                    self.assertEqual(gha_if(f"({expression}) == 'pages'", **args), publishes)
+                    if not publishes:
+                        other = expression.replace("github.run_id", "github.other_run_id")
+                        args["context"]["github.other_run_id"] = 18
+                        self.assertTrue(gha_if(f"({expression}) != ({other})", **args))
+        else:
+            self.assertRegex(text, r"(?m)^concurrency:\n  group: pages\n  cancel-in-progress: false$")
 
     def publish_step(self, workflow: str) -> dict:
         steps = workflow_jobs(self.WORKFLOWS / workflow)["publish"]

@@ -43,42 +43,15 @@ fn working_path(regular_file: bool, symlink: bool) -> (listed: bool)
 }
 
 #[derive(Clone, Copy)]
-enum Workflow { FileChecks, HarnessSetup, Pages, Unknown }
+enum Workflow { FileChecks, Pages, Unknown }
 
 fn maintenance_workflow(workflow: Workflow) -> (maintenance: bool)
-    ensures maintenance == ((workflow is FileChecks) || (workflow is HarnessSetup)),
+    ensures maintenance == (workflow is FileChecks),
 {
     match workflow {
-        Workflow::FileChecks | Workflow::HarnessSetup => true,
+        Workflow::FileChecks => true,
         Workflow::Pages | Workflow::Unknown => false,
     }
-}
-
-#[derive(Debug)]
-enum Baseline {
-    FirstParent,
-    MergeBase,
-    Before,
-}
-
-fn workflow_base(pr: bool, empty: bool, forced_branch: bool, present: bool) -> (base: Baseline)
-    ensures
-        (base is FirstParent) == pr,
-        (base is MergeBase) == (!pr && (empty || (forced_branch && !present))),
-        (base is Before) == (!pr && !empty && (!forced_branch || present)),
-{
-    if pr { Baseline::FirstParent }
-    else if empty || (forced_branch && !present) { Baseline::MergeBase }
-    else { Baseline::Before }
-}
-
-// The composite action attempts links in order and publishes recipes only after the final success.
-fn recipe_result(count: usize, first_failure: usize) -> (result: (usize, bool))
-    requires first_failure <= count,
-    ensures result.0 == (if first_failure < count { first_failure as int + 1 } else { count as int }),
-            result.1 == (first_failure == count),
-{
-    if first_failure < count { (first_failure + 1, false) } else { (count, true) }
 }
 
 // The image build installs the npm lock and launches the browser shipped in FROM.
@@ -142,16 +115,42 @@ fn main() {
     let (package, locked) = versions.trim_end().split_once(' ').expect("two npm versions");
     assert!(matching_driver(&image, &package.to_owned(), &locked.to_owned()),
         "Playwright image {image}, npm package {package}, and npm lock {locked} must match");
+    // These managed programs pass through the Books template updater. Check the bytes
+    // classified by its status command and include them in the native compiler receipt.
+    let managed_programs = [
+        (".chrono-harness/check-template-host.sh", include_bytes!("../check-template-host.sh").as_slice()),
+        (".chrono-harness/ci/bootstrap.sh", include_bytes!("../ci/bootstrap.sh").as_slice()),
+        (".chrono-harness/install-tools.sh", include_bytes!("../install-tools.sh").as_slice()),
+        (".chrono-harness/setup.sh", include_bytes!("../setup.sh").as_slice()),
+        (".chrono-harness/verification/check-copier.py", include_bytes!("check-copier.py").as_slice()),
+        (".chrono-harness/verification/template_setup.rs", include_bytes!("template_setup.rs").as_slice()),
+        (".config/mise/conf.d/selected-chrono-harness.toml", include_bytes!("../../.config/mise/conf.d/selected-chrono-harness.toml").as_slice()),
+        (".config/mise/conf.d/template-bootstrap.toml", include_bytes!("../../.config/mise/conf.d/template-bootstrap.toml").as_slice()),
+        (".github/roadmap.cjs", include_bytes!("../../.github/roadmap.cjs").as_slice()),
+        (".github/workflows/dependabot-auto-merge.yml", include_bytes!("../../.github/workflows/dependabot-auto-merge.yml").as_slice()),
+        (".github/workflows/stable-dependencies.yml", include_bytes!("../../.github/workflows/stable-dependencies.yml").as_slice()),
+        ("tools/ci/harness_release.py", include_bytes!("../../tools/ci/harness_release.py").as_slice()),
+        ("tools/tests/test_stable_dependencies.py", include_bytes!("../../tools/tests/test_stable_dependencies.py").as_slice()),
+    ];
+    let mut observation = std::process::Command::new("python3");
+    observation.args(["-B", "tools/tests/test_harness.py", "--managed-program-status"]);
+    for (path, compiled) in managed_programs {
+        assert_eq!(std::fs::read(path).expect(path).as_slice(), compiled, "{path} changed since compilation");
+        observation.arg(path);
+    }
+    let status = observation.env("PYTHONPATH", "tools").output().expect("inspect managed book programs");
+    assert!(status.status.success(), "{}", String::from_utf8_lossy(&status.stderr));
     for (path, compiled) in [
         ("package.json", include_bytes!("../../package.json").as_slice()),
         ("package-lock.json", include_bytes!("../../package-lock.json").as_slice()),
         ("tools/container/Dockerfile", recipe.as_bytes()),
         ("tools/container/prepare.py", include_bytes!("../../tools/container/prepare.py").as_slice()),
-        (".github/actions/harness-tools/action.yml", include_bytes!("../../.github/actions/harness-tools/action.yml").as_slice()),
         (".github/actions/setup/action.yml", include_bytes!("../../.github/actions/setup/action.yml").as_slice()),
-        (".github/workflows/check.yml", include_bytes!("../../.github/workflows/check.yml").as_slice()),
         (".github/workflows/toolchain-image.yml", include_bytes!("../../.github/workflows/toolchain-image.yml").as_slice()),
         (".github/workflows/ci.yml", include_bytes!("../../.github/workflows/ci.yml").as_slice()),
+        (".github/workflows/lean-verify.yml", include_bytes!("../../.github/workflows/lean-verify.yml").as_slice()),
+        (".github/workflows/template-sync.yml", include_bytes!("../../.github/workflows/template-sync.yml").as_slice()),
+        (".github/workflows/trureturing-bump.yml", include_bytes!("../../.github/workflows/trureturing-bump.yml").as_slice()),
         (".github/workflows/pages.yml", include_bytes!("../../.github/workflows/pages.yml").as_slice()),
         ("tools/ci/resolve-toolchain.sh", include_bytes!("../../tools/ci/resolve-toolchain.sh").as_slice()),
         (".github/workflows/template-release.yml", include_bytes!("../../.github/workflows/template-release.yml").as_slice()),
@@ -171,6 +170,15 @@ fn main() {
         ("tools/ci/run.py", include_bytes!("../../tools/ci/run.py").as_slice()),
         ("tools/tests/test_ci_transport.py", include_bytes!("../../tools/tests/test_ci_transport.py").as_slice()),
         ("tools/ci/plan.py", include_bytes!("../../tools/ci/plan.py").as_slice()),
+        ("theme/film/build.py", include_bytes!("../../theme/film/build.py").as_slice()),
+        ("theme/film/common.py", include_bytes!("../../theme/film/common.py").as_slice()),
+        ("theme/film/film.sh", include_bytes!("../../theme/film/film.sh").as_slice()),
+        ("theme/film/mix.py", include_bytes!("../../theme/film/mix.py").as_slice()),
+        ("tools/ci/films.py", include_bytes!("../../tools/ci/films.py").as_slice()),
+        ("tools/tbook/film.py", include_bytes!("../../tools/tbook/film.py").as_slice()),
+        ("tools/tbook/film_inputs.py", include_bytes!("../../tools/tbook/film_inputs.py").as_slice()),
+        ("tools/tests/test_film.py", include_bytes!("../../tools/tests/test_film.py").as_slice()),
+        ("tools/tests/test_pin_sources.py", include_bytes!("../../tools/tests/test_pin_sources.py").as_slice()),
         ("tools/tests/test_ci_performance.py", include_bytes!("../../tools/tests/test_ci_performance.py").as_slice()),
         ("tools/tbook/github.py", include_bytes!("../../tools/tbook/github.py").as_slice()),
         ("tools/tbook/lean.py", include_bytes!("../../tools/tbook/lean.py").as_slice()),
@@ -199,21 +207,7 @@ fn main() {
         ("absent", false, false)] {
         expected.push(format!("working {name} {}", working_path(file, link)));
     }
-    for pr in [false, true] {
-        for empty in [false, true] {
-            for forced_branch in [false, true] {
-                for present in [false, true] {
-                    let base = workflow_base(pr, empty, forced_branch, present);
-                    expected.push(format!("workflow {pr} {empty} {forced_branch} {present} {base:?}"));
-                }
-            }
-        }
-    }
-    for limit in 0..=3 {
-        let (attempts, published) = recipe_result(3, limit);
-        expected.push(format!("recipes {limit} {attempts} {published}"));
-    }
-    for (name, workflow) in [("file-checks", Workflow::FileChecks), ("check", Workflow::HarnessSetup),
+    for (name, workflow) in [("file-checks", Workflow::FileChecks),
         ("pages", Workflow::Pages), ("unrecognized-workflow", Workflow::Unknown)] {
         expected.push(format!("maintenance {name} {}", maintenance_workflow(workflow)));
     }
@@ -239,6 +233,8 @@ fn main() {
     assert_eq!(String::from_utf8(result.stdout).unwrap().lines().collect::<Vec<_>>(), expected);
     let impact = std::process::Command::new("python3")
         .args(["-B", "-m", "unittest", "test_ci_performance.AffectedPlanTest.test_collaboration_ownership_additions_do_not_select_publication_outputs",
+            "test_ci_performance.FilmLockImpactTest", "test_film.VideoUnitTest",
+            "test_pin_sources.PinSources.test_film_current_basis_does_not_rewrite_historical_provenance",
             "test_ci_performance.PostBuildSelectionTest", "test_ci_transport.BrowserShardTests", "test_file_shards", "test_ci_book_exports",
             "test_template.NoBooksTests.test_release_plan_skips_only_the_current_repository_layer_version",
             "test_verification.ExportRegressionWorkflowTests"])
