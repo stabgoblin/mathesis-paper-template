@@ -228,11 +228,11 @@
       "mode": "100644"
     },
     "docs/layer-mathesis/native/Cargo.lock": {
-      "sha256": "56d284361f94904729318343479e7107d3b7fd4b0947287e7399a0eea3ba79dd",
+      "sha256": "c170bf14b772f4b3ce2900016ea7c6146596dbdc9eb7e97e4e13364ca2109f19",
       "mode": "100644"
     },
     "docs/layer-mathesis/native/Cargo.toml": {
-      "sha256": "3595bc20bf55f168328633f36b46fb7b3faf9a7b3b64ad2be88718993cddf804",
+      "sha256": "08eba983e1ebe6312e9322d19fd90c044cd52582a073d28fcffe3c3a2be7d251",
       "mode": "100644"
     },
     "docs/layer-mathesis/native/build.rs": {
