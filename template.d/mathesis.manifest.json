@@ -1,10 +1,10 @@
 {
   "schema": "trureturing-books.template-manifest.v1",
   "template": "mathesis",
-  "version": "0.8.10",
+  "version": "0.8.11",
   "files": {
     ".github/workflows/layer-mathesis-check.yml": {
-      "sha256": "a86e658c4ad6b0fd3be4b801682a1aaef4355cc34aad22c7a09138d51c7b32ab",
+      "sha256": "0624872932cd77d80c2e909c3ada46cfc1be4f6e26f75bc0f53de36ec611d7b2",
       "mode": "100644"
     },
     ".github/workflows/layer-mathesis-kernel-acceptance.yml": {
@@ -16,7 +16,7 @@
       "mode": "100644"
     },
     "docs/layer-mathesis/CHANGELOG.md": {
-      "sha256": "b3cbe066f6b931ff69b3cff144554485199a9f0566431b53a4c20079822e3e3b",
+      "sha256": "b5ceba0f501ec326448b6139adae178241ba349f08f9e5787fa3957b4cd77f0d",
       "mode": "100644"
     },
     "docs/layer-mathesis/CONTRIBUTE.md": {
